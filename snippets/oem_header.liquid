@@ -1,0 +1,120 @@
+<div
+  id="oem_header"
+  class="control-all-header-fixed"
+  style="--nav-bg: {{data.nav_bg}};--menu-color: {{data.menu_color}};"
+>
+  <div class="nav_wrapper">
+    <div class="container_wrapper">
+      <div class="content flex gap-6">
+        <div class="mobile_menu_btn md:hidden flex items-center">
+          <span class="flex">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" aria-hidden="true" focusable="false" role="presentation" class="icon-open" fill="none" viewBox="0 0 18 16">
+              <path d="M1 .5a.5.5 0 100 1h15.71a.5.5 0 000-1H1zM.5 8a.5.5 0 01.5-.5h15.71a.5.5 0 010 1H1A.5.5 0 01.5 8zm0 7a.5.5 0 01.5-.5h15.71a.5.5 0 010 1H1a.5.5 0 01-.5-.5z" fill="currentColor">
+            </path></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" aria-hidden="true" focusable="false" role="presentation" class="icon-close" fill="none" viewBox="0 0 18 17">
+              <path d="M.865 15.978a.5.5 0 00.707.707l7.433-7.431 7.579 7.282a.501.501 0 00.846-.37.5.5 0 00-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 10-.707-.708L8.991 7.853 1.413.573a.5.5 0 10-.693.72l7.563 7.268-7.418 7.417z" fill="currentColor">
+            </path></svg>
+          </span>
+        </div>
+
+        <!-- logo -->
+        <div class="nav-logo flex">
+          {% include 'logo', settings: data, class: 'logo flex justify-center items-center' %}
+        </div>
+
+        <!-- inline navigation -->
+        <div id="inline_nav_wrap" class="md:flex hidden items-center justify-center flex-1 overflow-hidden z-[999]">
+          <div class="h-full w-full flex justify-start">
+            {% include 'header_menu', data: data %}
+          </div>
+        </div>
+
+        <div class="flex md:flex-none flex-1 md:justify-start justify-end md:py-8 py-6">
+          {% if data.is_search %}
+            <div class="pc_search_wrap mr-4 control-all-search md:flex hidden items-center">
+              {% include 'search_box',elem: 'search_txt',search_text: data.search_placeholder %}
+            </div>
+          {% endif %}
+          <div class="action_icon flex items-center gap-y-2.5 relative">
+            {% if data.is_member %}
+              <div class="user_icon flex md:mr-0 mr-2">
+                <a href="/account/login" class="flex">
+                  <svg width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21"><g id="图层_7" data-name="图层 7"><path fill="currentColor" d="M10.5,9.15A4.35,4.35,0,1,1,14.85,4.8,4.35,4.35,0,0,1,10.5,9.15Zm0-7.25a2.9,2.9,0,1,0,2.9,2.9A2.9,2.9,0,0,0,10.5,1.9Z"/><path fill="currentColor" d="M19.83,20.55H1.17a.72.72,0,0,1-.72-.72v-.62c0-2.44,0-3.66.53-4.7a4.82,4.82,0,0,1,2.13-2.13c1-.53,2.26-.53,4.69-.53h5.4c2.43,0,3.65,0,4.69.53A4.82,4.82,0,0,1,20,14.51c.53,1,.53,2.26.53,4.7v.62A.72.72,0,0,1,19.83,20.55ZM1.9,19.1H19.1c0-2.13,0-3.21-.37-3.93a3.43,3.43,0,0,0-1.49-1.5c-.74-.37-1.84-.37-4-.37H7.8c-2.2,0-3.3,0-4,.37a3.43,3.43,0,0,0-1.49,1.5C1.9,15.89,1.9,17,1.9,19.1Z"/></g></svg>
+                </a>
+              </div>
+            {% endif %}
+            <div class="cart_icon flex relative cursor-pointer" id="cart_icon">
+             <svg t="1660208771086" width="44" height="25" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2393" width="32" height="32"><path d="M354.778212 821.104987c-34.091446 0-61.703317 27.611871-61.703317 61.703317 0 34.091446 27.611871 61.703317 61.703317 61.703317s61.703317-27.611871 61.703317-61.703317C416.48153 848.716858 388.868635 821.104987 354.778212 821.104987L354.778212 821.104987zM786.701432 821.104987c-34.091446 0-61.703317 27.611871-61.703317 61.703317 0 34.091446 27.611871 61.703317 61.703317 61.703317s61.703317-27.611871 61.703317-61.703317C848.40475 848.716858 820.792878 821.104987 786.701432 821.104987L786.701432 821.104987zM847.911516 790.253328l-501.123278 0c-44.457538 0-83.546811-35.171034-88.976474-80.060407l-52.324716-368.368742-29.772071-172.151825c-1.851161-15.025205-15.549138-27.303856-28.939099-27.303856l-39.305191 0c-17.029862 0-30.851659-13.821797-30.851659-30.851659s13.821797-30.851659 30.851659-30.851659l39.305191 0c45.01217 0 84.533278 35.171034 89.994664 80.060407l29.709649 171.504072 52.540633 369.942587c1.727341 14.31503 14.685467 26.377764 27.76639 26.377764l501.123278 0c17.060561 0 30.851659 13.791098 30.851659 30.851659C878.763175 776.462231 864.972077 790.253328 847.911516 790.253328zM385.351532 666.846694c-16.011672 0-29.556153-12.341073-30.727839-28.599362-1.264806-16.999163 11.508102-31.776727 28.476565-33.010835l418.533258-30.851659c15.363919-0.092098 28.322046-12.155854 30.018687-25.88453l48.591695-278.035364c1.234107-10.366092-1.635243-21.719674-7.836479-28.753881-3.979638-4.504594-8.977465-6.78759-14.809287-6.78759l-534.165836 0c-17.029862 0-30.851659-13.821797-30.851659-30.851659s13.821797-30.851659 30.851659-30.851659l534.165836 0c23.570835 0 45.228087 9.779737 60.994166 27.581172 18.017352 20.331048 26.285666 48.992831 22.676465 78.70248l-48.622394 278.066063c-5.244444 43.25413-44.303019 78.425164-88.760556 78.425164l-416.250262 30.759561C386.863978 666.815995 386.092405 666.846694 385.351532 666.846694z" p-id="2394" fill="currentColor"></path></svg>
+              <span id="cart_number" class="ml-2">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="header-nav-placeholder hidden"></div>
+
+<script>
+  $(function () {
+    $('#cart_icon').click(function () {
+      window.shopMiniCart();
+    });
+
+    $('.minicart .close_btn').click(function () {
+      $('.minicart').removeClass('minicart_on');
+    });
+    $('.minicart').click(function () {
+      $('.minicart').removeClass('minicart_on');
+    });
+    $('.minicart_wrapper').click(function (e) {
+      e.stopPropagation();
+    });
+    addCartNum();
+  });
+</script>
+
+<script>
+  $(function () {
+
+    function setPosition() {
+      let top = document.querySelector('#oem_header').offsetTop;
+      let height = document.querySelector('#oem_header').offsetHeight;
+      $('#mobile_nav').css({ height: window.innerHeight - height - top, top: height + top + 'px' });
+    }
+
+    $('#oem_header .mobile_menu_btn span').on('click',function() {
+      setPosition()
+      $(this).toggleClass('open')
+      $('#mobile_nav').toggleClass('open')
+      $('html').toggleClass('html_hide')
+    })
+    $('#mobile_nav .mask').on('click',function() {
+      $('#mobile_nav').removeClass('open')
+      $('#oem_header .mobile_menu_btn span').removeClass('open')
+      $('html').removeClass('html_hide')
+    })
+
+    $(window).on('scroll', function() {
+      $('.header-nav-placeholder').height($('#oem_header').height())
+      let headerNavTop = document.querySelector('#oem_header').offsetTop
+      setHeaderPlaceholder($(window).scrollTop(), headerNavTop)
+      if($(window).scrollTop() > headerNavTop) {
+        $('#oem_header').addClass('is_fixed')
+      }else {
+        $('#oem_header').removeClass('is_fixed')
+      }
+
+    })
+
+    function setHeaderPlaceholder(scrollTop, elemTop) {
+      if(scrollTop > elemTop) {
+        $('.header-nav-placeholder').removeClass('hidden')
+      }else {
+        $('.header-nav-placeholder').addClass('hidden')
+      }
+    }
+    
+  });
+</script>

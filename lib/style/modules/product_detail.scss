@@ -1,0 +1,107 @@
+
+.cell-item {
+    .general_buying-color {
+        font-size: 32px;
+        font-weight: 600;
+        margin-right: 16px !important;
+    }
+    .general_original-color {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 0;
+    }
+}
+
+
+.cell-item {
+    margin-top: 25px !important;
+    &.moi-product-sku-label {
+        .product-sku-name {
+            font-size: 13px !important;
+            font-weight: 700;
+        }
+    }
+    .product-sku-name {
+        font-size: 13px !important;
+    }
+    &.moi-product-sku-value {
+        margin-top: 10px !important;
+        .product-sku-values-item {
+            border-color: var(--main_button_bg) !important;
+            transition: border .1s ease;
+            border-radius: var(--button_border_radius) !important;
+            padding: 8px 20px;
+            &.sku-image-item-mall {
+                img {
+                    width: 30px !important;
+                    height: 30px !important;
+                    border-radius: 50% !important;
+                }
+            }
+            &:hover {
+                border-color: rgba(50, 50, 50,1) !important;
+            }
+            &.product-sku-values-item-active {
+                border-color: var(--main_button_bg) !important;
+                background-color: var(--main_button_bg);
+                color: var(--main_button_color) !important;
+                &:hover {
+                    border-color: rgba(50, 50, 50,1) !important;
+                }
+            }
+        }
+    }
+    &.product-calculator-cell-item {
+        margin-top: 10px !important;
+    }
+}
+
+.product-calculator {
+    border-color: rgba(50,50,50,.3) !important;
+    height: 37px !important;
+    border-radius: var(--button_border_radius) !important;
+    .product-calculator-handle {
+        height: 37px !important;
+        line-height: 37px !important;
+        box-sizing: border-box;
+    }
+    svg {
+        width: 10px;
+        height: 10px;
+    }
+    .product-calculator-value {
+        width: 60px !important;
+        height: 37px !important;
+        line-height: 37px !important;
+    }
+}
+
+.product-right-sticky {
+    .module-box {
+        margin-top: 40px;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .product-right-sticky {
+        .swiper-container-small {
+            .swiper-small-item {
+                width: 126px;
+                height: 126px;
+                overflow: hidden;
+                &.active {
+                    border-width: 1px;
+                }
+            }
+        }
+        .product-swiper-small {
+            .navigation {
+                svg {
+                    height: 14px;
+                }
+            }
+        }
+    }
+}
+
+

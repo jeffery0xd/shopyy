@@ -1,0 +1,554 @@
+{
+	"global": {
+		"sections": {
+			"header": {
+				"settings": {
+					"nav": {
+						"id": "",
+						"title": ""
+					},
+					"is_board": true,
+					"is_index_board": false,
+					"board_text": "We Free Shipping Worldwide.",
+					"board_link": {
+						"type": 0,
+						"title": "",
+						"url": "",
+						"source_id": ""
+					},
+					"pc_logo_pic": {
+						"src": "",
+						"alt": ""
+					},
+					"pc_logo_w": 60,
+					"wap_logo_pic": {
+						"src": "",
+						"alt": ""
+					},
+					"wap_logo_w": 60,
+					"is_currency": false,
+					"is_currency_flag": false,
+					"is_member": true,
+					"is_search": true,
+					"board_font": "#002655",
+					"board_bg": "#FEF8E7",
+					"nav_bg": "#ffffff",
+					"search_placeholder": "Search",
+					"menu_color": "#323232"
+				},
+				"blocks": [],
+				"type": "header"
+			},
+			"footer": {
+				"settings": {
+					"nav": {
+						"id": "",
+						"title": ""
+					},
+					"email_title": "Subscribe to our emails",
+					"email_detail": "Sign up for exclusive updates, new arrivals &amp; insider only discounts",
+					"newsletterTip": "Thank you for joining our mailing list!",
+					"bg_color": "#ffffff",
+					"font_color": "#323232",
+					"is_currency": true,
+					"is_currency_flag": false,
+					"copyright": "©{{ date_year }} {{ storeConfig.name }} {{ current_domain }}",
+					"is_facebook": true,
+					"is_twitter": true,
+					"is_pinterest": true,
+					"is_instagram": true,
+					"is_snapchat": true,
+					"is_tiktok": false,
+					"is_tumblr": false,
+					"is_linkedin": false,
+					"is_youtube": false,
+					"is_vimeo": false,
+					"is_vk": false,
+					"is_whatsapp": false,
+					"is_line": false
+				},
+				"blocks": []
+			}
+		},
+		"general_layout_spacing": 40,
+		"general_layout_width": "1200",
+		"button_border_radius": 40,
+		"full_container_padding": "50",
+		"page_load_open": false,
+		"page_load_image": {
+			"src": "",
+			"alt": ""
+		},
+		"cart_icon_bg_color": "#002655",
+		"cart_icon_color": "#ffffff",
+		"page_background_color": "#fff",
+		"title_color": "#1D1F21",
+		"main_color": "#323232",
+		"detail_color": "#666666",
+		"buying_parice_color": "#D21936",
+		"original_price_color": "#999",
+		"main_button_bg": "#FF7E00",
+		"main_button_color": "#ffffff",
+		"secondary_button_bg": "#ffffff",
+		"secondary_button_color": "#FF7E00",
+		"title_font": {
+			"handle": "hind_n7",
+			"family": "Hind",
+			"style": "normal",
+			"weigth": 700,
+			"font_face": "@font-face {  font-family: 'Hind';  font-style: normal;  font-weight: 700;  font-display: swap;  src: url(https://fonts.gstatic.com/s/hind/v11/5aU19_a8oxmIfNJdERySjQ.woff2) format('woff2');}"
+		},
+		"general_font": {
+			"handle": "hind_n4",
+			"family": "Hind",
+			"style": "normal",
+			"weigth": 400,
+			"font_face": "@font-face {  font-family: 'Hind';  font-style: normal;  font-weight: 400;  font-display: swap;  src: url(https://fonts.gstatic.com/s/hind/v11/5aU69_a8oxmIdGl4BA.woff2) format('woff2');}"
+		},
+		"title_font_size": 24,
+		"general_font_size": 16,
+		"product_font_size": 15,
+		"big_product_font_size": 24,
+		"title_letter_spacing": "1px",
+		"nav_letter_spacing": "1px",
+		"product_discount_label": true,
+		"product_discount_label_type": 2,
+		"discount_label_style": "label_style_4",
+		"discount_tag_bg": "#002655",
+		"discount_tag_color": "#fff",
+		"product_discount_label_style_switch": true,
+		"product_discount_label_style": 1,
+		"product_is_score": true,
+		"product_is_score_number": 1,
+		"product_score_uncheck_color": "#bbbbbb",
+		"product_score_selected_color": "#F8AD6B",
+		"product_sku_options": [],
+		"product_sku_style": "image_text",
+		"product_sku_size": "mall",
+		"desctiption_null": "show",
+		"product_preview": true,
+		"product_quickview_type": "simple",
+		"product_size": "0",
+		"producr_image_fit": "cover",
+		"product_move_two": true,
+		"product_title_style": "hide",
+		"product_img_list_type": "0",
+		"product_title_model": true,
+		"product_details_size": "0",
+		"producr_details_fit": "cover",
+		"product_option_type": "default",
+		"product_right_float": "product_flex_left",
+		"product_shopping_btn": "show",
+		"product_quantity": true,
+		"product_quantity_number": 1,
+		"supplier_display_selection": "0",
+		"supplier_name": "",
+		"sns_link_facebook": "https://www.facebook.com",
+		"sns_link_twitter": "https://www.twitter.com",
+		"sns_link_pinterest": "https://www.pinterest.com",
+		"sns_link_instagram": "",
+		"sns_link_snapchat": "",
+		"sns_link_tiktok": "",
+		"sns_link_tumblr": "",
+		"sns_link_linkedin": "",
+		"sns_link_youtube": "",
+		"sns_link_vimeo": "",
+		"sns_link_vk": "",
+		"sns_link_whatsapp": "",
+		"sns_link_line": "",
+		"sns_link_default_image": {
+			"src": "",
+			"alt": ""
+		},
+		"store_config_buyagain": "1"
+	},
+	"pages_settings": [
+		{
+			"route": "index/index",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "block_image",
+					"fixed": "",
+					"params": {
+						"settings": {
+							"web_image": {
+								"src": "/uploads/themes/52088/cart/resources/20240506/bab4a5cf31227e05b78918f2031a1588.jpg",
+								"alt": ""
+							},
+							"mobile_image": {
+								"src": "/uploads/themes/52088/cart/resources/20240506/6f4e78b2fe321d55a005db261664d2d3.jpg",
+								"alt": ""
+							},
+							"slide_path": {
+								"type": 0,
+								"title": "",
+								"url": "",
+								"source_id": ""
+							},
+							"height": "middle",
+							"is_full": true,
+							"mask_transparent": "20",
+							"mask_color": null,
+							"title": "",
+							"content": "",
+							"text_position": "center",
+							"text_align": "center",
+							"text_size": "big",
+							"title_color": "#fff",
+							"content_color": "#fff",
+							"button_text": "",
+							"button_background_color": "#1D1F21",
+							"button_font_color": "#fff"
+						},
+						"blocks": []
+					}
+				},
+				{
+					"type": "block_collection_list",
+					"fixed": "",
+					"params": {
+						"settings": {
+							"collection": {
+								"id": "",
+								"title": "",
+								"handle": ""
+							},
+							"title": "Top Recommended",
+							"detail": "",
+							"is_fill": false,
+							"product_number": "8",
+							"pc_number": "4",
+							"wap_number": "2",
+							"more_text": "View More"
+						},
+						"blocks": []
+					}
+				},
+				{
+					"type": "block_picture_list",
+					"fixed": "",
+					"params": {
+						"settings": {
+							"is_fill": false,
+							"block_title": "",
+							"block_detail": "",
+							"pc_number": 2,
+							"wap_number": 1
+						},
+						"blocks": [
+							{
+								"image": {
+									"src": "/uploads/themes/52088/cart/resources/20240430/921c42d7559e14a7d07b03a5559db245.jpg",
+									"alt": ""
+								},
+								"link": {
+									"type": "",
+									"title": "",
+									"url": ""
+								},
+								"block_type": "item"
+							},
+							{
+								"image": {
+									"src": "/uploads/themes/52088/cart/resources/20240430/639752f9c7618e2bd7d5647860f993ab.jpg",
+									"alt": ""
+								},
+								"link": {
+									"type": "",
+									"title": "",
+									"url": ""
+								},
+								"block_type": "item"
+							}
+						]
+					}
+				},
+				{
+					"type": "block_collection",
+					"fixed": "",
+					"params": {
+						"settings": {
+							"is_fill": false,
+							"title": "Shop By Category",
+							"detail": "",
+							"show_title": true,
+							"pc_number": "4",
+							"more_text": ""
+						},
+						"blocks": [
+							{
+								"collection": {
+									"id": "",
+									"title": "",
+									"handle": ""
+								},
+								"block_type": "collection-item"
+							},
+							{
+								"collection": {
+									"id": "",
+									"title": "",
+									"handle": ""
+								},
+								"block_type": "collection-item"
+							},
+							{
+								"collection": {
+									"id": "",
+									"title": "",
+									"handle": ""
+								},
+								"block_type": "collection-item"
+							},
+							{
+								"collection": {
+									"id": "",
+									"title": "",
+									"handle": ""
+								},
+								"block_type": "collection-item"
+							}
+						]
+					}
+				},
+				{
+					"type": "block_blank",
+					"fixed": "",
+					"params": {
+						"settings": {
+							"pc_height": 40,
+							"mobile_height": 30,
+							"bg": ""
+						},
+						"blocks": []
+					}
+				},
+				{
+					"type": "block_slogan",
+					"fixed": "",
+					"params": {
+						"settings": {
+							"is_fill": false,
+							"padding": {
+								"top": 20,
+								"left": "0",
+								"right": "0",
+								"bottom": 20
+							},
+							"bg_color": "#002655",
+							"text_color": "#ffffff"
+						},
+						"blocks": [
+							{
+								"icon": "oemsaas-wuliu",
+								"image": {
+									"src": "",
+									"alt": ""
+								},
+								"title": "Worldwide Delivery",
+								"content": "",
+								"block_type": "slogan-item"
+							},
+							{
+								"icon": "oemsaas-xinyongka",
+								"image": {
+									"src": "",
+									"alt": ""
+								},
+								"title": "Safe Payment",
+								"content": "",
+								"block_type": "slogan-item"
+							},
+							{
+								"icon": "oemsaas-renzheng",
+								"image": {
+									"src": "",
+									"alt": ""
+								},
+								"title": "Buyer Protection",
+								"content": "",
+								"block_type": "slogan-item"
+							},
+							{
+								"icon": "oemsaas-xiaolian",
+								"image": {
+									"src": "",
+									"alt": ""
+								},
+								"title": "24/7 Service",
+								"content": "",
+								"block_type": "slogan-item"
+							}
+						]
+					}
+				},
+				{
+					"type": "block_blank",
+					"fixed": "",
+					"params": {
+						"settings": {
+							"pc_height": 10,
+							"mobile_height": 0,
+							"bg": ""
+						},
+						"blocks": []
+					}
+				}
+			]
+		},
+		{
+			"route": "product/detail",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "product_detail",
+					"fixed": 2,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "collection/list",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "collection_list",
+					"fixed": 1,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "collection/detail",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "collection_detail",
+					"fixed": 2,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "topic/list",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "topic_list",
+					"fixed": 1,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "topic/detail",
+			"route_handle": "",
+			"sections": []
+		},
+		{
+			"route": "search/detail",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "search_detail",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "coupon/list",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "coupons_list",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "coupon/detail",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "coupons_detail",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "promotion/list",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "promotion_list",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "promotion/detail",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "promotion_detail",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "blog/list",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "blog_list",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "blog/detail",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "blog_detail",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "news/list",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "blog_collection",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "news/detail",
+			"route_handle": "",
+			"sections": [
+				{
+					"type": "blog_collection_detail",
+					"fixed": 4,
+					"params": ""
+				}
+			]
+		},
+		{
+			"route": "module/notfound",
+			"route_handle": "",
+			"sections": []
+		}
+	]
+}

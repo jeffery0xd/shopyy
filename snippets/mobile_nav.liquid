@@ -1,0 +1,238 @@
+<div id="mobile_nav" class="flex" style="--nav-bg: {{data.nav_bg}};--menu-color: {{data.menu_color}};">
+  <div class="content flex flex-col">
+    {% if data.is_search %}
+    <div class="mobile_search p-[15px] control-all-search">
+      {% include 'search_box', elem: 'mobile_search_txt', search_text: data.search_placeholder %}
+    </div>
+    {% endif %}
+    <ul class="mobile_nav_list mobile_nav_ul level-0 relative overflow-y-auto flex-1" data-path="0">
+      {% if data.nav.id != '' %}
+        {% for item in header_nav.nav_item %}
+          <li class="level-li-0">
+            <div class="link_title flex justify-between gap-5 items-center">
+              <div class="mobile_nav_link flex items-center">
+                <a
+                  style="color:{{item.setting_json.color}};font-style:{{item.setting_json.style}};font-weight:{{item.setting_json.bold}};text-decoration:{{item.setting_json.decoration}};"
+                  target="{{item.setting_json.open | default : '_self' }}"
+                  {% if item.setting_json.model != 1 %}
+                    rel="external nofollow"
+                  {% endif %}
+                  href="{{item.url_json.url | default:'javascript:void(0)' }}"
+                >
+                  {% if item.src %}
+                    <header-nav-img>
+                      {%- include 'lazy_img', src: item.src, alt: '' -%}
+                      {{- item.nav_item_name -}}
+                    </header-nav-img>
+                  {% else %}
+                    {{ item.nav_item_name }}
+                  {% endif %}
+                </a>
+              </div>
+              {% if item.children %}
+                <div class="mobile_nav_icon" data-path="1">
+                  <span class="flex cursor-pointer">
+                    <svg
+                      viewBox="0 0 14 10"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                      role="presentation"
+                      class="icon icon-arrow w-[15px]"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor">
+                      </path>
+                    </svg>
+                  </span>
+                </div>
+              {% endif %}
+            </div>
+            {% if item.children %}
+              <ul class="mobile_nav_ul level-1 absolute left-0 top-0 w-full">
+                <li class="back_title flex items-center">
+                  <div class="back_icon" data-path="1">
+                    <span class="flex cursor-pointer rotate-180 mr-4">
+                      <svg
+                        viewBox="0 0 14 10"
+                        fill="none"
+                        aria-hidden="true"
+                        focusable="false"
+                        role="presentation"
+                        class="icon icon-arrow w-[15px]"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor">
+                        </path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="back_text">
+                    {{ item.nav_item_name }}
+                  </div>
+                </li>
+                {% for el in item.children %}
+                  <li class="level-li-1">
+                    <div class="link_title flex justify-between gap-5 items-center">
+                      <div class="mobile_nav_link flex items-center">
+                        <a
+                          style="color:{{el.setting_json.color}};font-style:{{el.setting_json.style}};font-weight:{{el.setting_json.bold}};text-decoration:{{el.setting_json.decoration}};"
+                          target="{{el.setting_json.open | default : '_self' }}"
+                          {% if el.setting_json.model != 1 %}
+                            rel="external nofollow"
+                          {% endif %}
+                          href="{{el.url_json.url | default:'javascript:void(0)' }}"
+                        >
+                          {% if el.src %}
+                            <header-nav-img>
+                              {%- include 'lazy_img', src: el.src, alt: '' -%}
+                              {{- el.nav_item_name -}}
+                            </header-nav-img>
+                          {% else %}
+                            {{ el.nav_item_name }}
+                          {% endif %}
+                        </a>
+                      </div>
+                      {% if el.children %}
+                        <div class="mobile_nav_icon" data-path="2">
+                          <span class="flex cursor-pointer">
+                            <svg
+                              viewBox="0 0 14 10"
+                              fill="none"
+                              aria-hidden="true"
+                              focusable="false"
+                              role="presentation"
+                              class="icon icon-arrow w-[15px]"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                                  <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor">
+                              </path>
+                            </svg>
+                          </span>
+                        </div>
+                      {% endif %}
+                    </div>
+                    {% if el.children %}
+                      <ul class="mobile_nav_ul level-2 absolute left-0 top-0 w-full">
+                        <li class="back_title flex items-center">
+                          <div class="back_icon" data-path="2">
+                            <span class="flex cursor-pointer rotate-180 mr-4">
+                              <svg
+                                viewBox="0 0 14 10"
+                                fill="none"
+                                aria-hidden="true"
+                                focusable="false"
+                                role="presentation"
+                                class="icon icon-arrow w-[15px]"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor">
+                                </path>
+                              </svg>
+                            </span>
+                          </div>
+                          <div class="back_text">
+                            {{ el.nav_item_name }}
+                          </div>
+                        </li>
+                        {% for ddItem in el.children %}
+                          <li class="level-li-2">
+                            <div class="link_title flex justify-between gap-5 items-center">
+                              <div class="mobile_nav_link flex items-center">
+                                <a
+                                  style="color:{{ddItem.setting_json.color}};font-style:{{ddItem.setting_json.style}};font-weight:{{ddItem.setting_json.bold}};text-decoration:{{ddItem.setting_json.decoration}};"
+                                  target="{{ddItem.setting_json.open | default : '_self' }}"
+                                  {% if ddItem.setting_json.model != 1 %}
+                                    rel="external nofollow"
+                                  {% endif %}
+                                  href="{{ddItem.url_json.url | default:'javascript:void(0)' }}"
+                                >
+                                  {% if ddItem.src %}
+                                    <header-nav-img>
+                                      {%- include 'lazy_img', src: ddItem.src, alt: '' -%}
+                                      {{- ddItem.nav_item_name -}}
+                                    </header-nav-img>
+                                  {% else %}
+                                    {{ ddItem.nav_item_name }}
+                                  {% endif %}
+                                </a>
+                              </div>
+                            </div>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      {% endif %}
+
+      {% if data.nav.id == '' %}
+        <li class="level-li-0">
+          <div class="link_title flex justify-between gap-5 items-center">
+            <div class="mobile_nav_link flex items-center">
+              <a href="/">Home</a>
+            </div>
+          </div>
+        </li>
+        <li class="level-li-0">
+          <div class="link_title flex justify-between gap-5 items-center">
+            <div class="mobile_nav_link flex items-center">
+              <a href="/collections">Collections</a>
+            </div>
+          </div>
+        </li>
+        <li class="level-li-0">
+          <div class="link_title flex justify-between gap-5 items-center">
+            <div class="mobile_nav_link flex items-center">
+              <a href="/search">Search</a>
+            </div>
+          </div>
+        </li>
+        <li class="level-li-0">
+          <div class="link_title flex justify-between gap-5 items-center">
+            <div class="mobile_nav_link flex items-center">
+              <a href="/collections/all">Product</a>
+            </div>
+          </div>
+        </li>
+      {% endif %}
+      <div class="plugin-container-tabbar isMobile"></div>
+    </ul>
+  </div>
+  <div class="mask flex-1"></div>
+</div>
+
+<script>
+  $(function () {
+
+    let isOpenLoad = false;
+
+    $('#mobile_nav .mobile_nav_icon').on('click', function (e) {
+      if (isOpenLoad) return;
+      isOpenLoad = true;
+      e.stopPropagation();
+      let path = $(this).attr('data-path');
+      $(this).parents('.mobile_nav_list').attr('data-path', path);
+      $(this)
+        .parents(`li.level-li-${Number(path) - 1}`)
+        .addClass('open');
+      isOpenLoad = false;
+    });
+    $('#mobile_nav .back_icon').on('click', function (e) {
+      if (isOpenLoad) return;
+      e.stopPropagation();
+      let path = Number($(this).attr('data-path'));
+      $(this)
+        .parents('.mobile_nav_list')
+        .attr('data-path', path - 1);
+      $(this)
+        .parents(`li.level-li-${path - 1}`)
+        .removeClass('open');
+      isOpenLoad = false;
+    });
+  });
+</script>

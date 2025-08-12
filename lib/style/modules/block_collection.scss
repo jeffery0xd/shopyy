@@ -1,0 +1,32 @@
+.block_collection {
+    .list {
+        grid-template-columns: repeat(var(--pc-number), minmax(0, 1fr));
+        @media screen and (max-width: 767px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        
+        .list_item {
+            box-shadow: 0 2px 2px #0b191c1a;
+            &:hover {
+                img {
+                    transform: scale(1.2);
+                }
+            }
+            img {
+                transition: transform .5s ease;
+            }
+            .img_box {
+                overflow: hidden;
+                border-radius: 4px;
+            }
+            .text_box {
+                margin: 10px 0;
+                font-size: 18px;
+                font-family: var(--title_font_family);
+                font-style: var(--title_font_style);
+                letter-spacing: var(--title_letter_spacing);
+                color: var(--title_color);
+            }
+        }
+    }
+}

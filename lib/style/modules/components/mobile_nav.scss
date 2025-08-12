@@ -1,0 +1,102 @@
+#mobile_nav {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  z-index: 510000;
+  background-color: rgba(50, 50, 50, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: background-color 0.3s ease;
+  &.open {
+    opacity: 1;
+    pointer-events: all;
+    .content {
+        transform: translateX(0);
+    }
+  }
+  .content {
+    width: 90%;
+    max-width: 333px;
+    background-color: var(--nav-bg);
+    color: var(--menu-color);
+    border-top: 1px solid rgba(50, 50, 50, 0.1);
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+    a {
+      color: var(--menu-color);
+    }
+    .mobile_search {
+      form > div {
+        width: 100%;
+        input {
+          height: 47px;
+          border-radius: 7px;
+        }
+      }
+    }
+
+    .mobile_nav_list {
+      .mobile_nav_ul {
+        visibility: hidden;
+        pointer-events: none;
+      }
+      li {
+        padding: 4px 0;
+        .mobile_nav_link {
+          a {
+            display: flex;
+            align-items: center;
+          }
+        }
+        .link_title,
+        .back_title {
+            padding: 5px 32px;
+          &:hover {
+            opacity: 0.7;
+          }
+        }
+      }
+      &[data-path="1"] {
+        visibility: hidden;
+      }
+      &[data-path="0"] {
+        visibility: visible;
+        ul.level-1 {
+          visibility: hidden;
+        }
+      }
+      &[data-path="2"] {
+        visibility: hidden;
+        & > li > .mobile_nav_ul {
+          visibility: hidden !important;
+          pointer-events: all !important;
+        }
+      }
+      .level-li-0 {
+        & > .link_title {
+          a {
+            font-family: var(--title_font_family);
+          }
+        }
+      }
+      .level-li-1 {
+        font-size: var(--general_font_size);
+      }
+      .back_title {
+        font-family: var(--title_font_family);
+      }
+      li.open {
+        .back_title {
+          margin-bottom: 10px;
+        }
+        & > .mobile_nav_ul {
+          visibility: visible;
+          pointer-events: all;
+        }
+      }
+    }
+  }
+
+}

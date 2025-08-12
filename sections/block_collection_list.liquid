@@ -1,0 +1,152 @@
+{% assign data = section.settings %}
+{% if section.settings.collection.id %}
+  {% get_collection collections_id={section.settings.collection.id} %}
+  {% assign collection = collection %}
+{% endif %}
+<div class="block_collection_list">
+  <div class="{% if data.is_fill %}full_container_wrapper{% else %}container_wrapper{% endif %}">
+	{% include 'title',title: data.title,detail: data.detail %}
+    <div class="content">
+      <ul class="list grid md:gap-8 gap-x-4 gap-y-[10px]" style="--pc-number: {{data.pc_number}};--mobile-number: {{data.wap_number}};">
+        {% get_products collection_id={data.collection.id} limit={ data.product_number } %}
+        {%- if products.size > 0 -%}
+          {% for product in products %}
+            <li class="list_item">
+              {% include 'collection_product', product: product, collection_handle: collection.handle %}
+            </li>
+          {% endfor %}
+        {%- else -%}
+          {% for i in (1..8) %}
+            <li class="list_item">
+              {% include "collection_product",product: '' %}
+            </li>
+          {% endfor %}
+        {%- endif -%}
+      </ul>
+    </div>
+	{% if data.more_text != '' %}
+	<div class="public_more_box text-center">
+        <a href="/collections/{{ collection.handle }}" class="secondary_btn">{{ data.more_text }}</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+	"tag": "",
+	"class": "block_collection_list",
+	"is_global": false,
+	"name": {
+		"zh_CN": "专辑商品",
+		"en_US": "Album merchandise"
+	},
+	"max_blocks": "20",
+	"settings": [
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "设置",
+				"en_US": "Set up"
+			}
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "宽度铺满",
+				"en_US": "Spread the width"
+			},
+			"id": "is_fill",
+			"default": "false"
+		},
+		{
+			"type": "card_collection",
+			"label": {
+				"zh_CN": "选择专辑",
+				"en_US": "Select Album"
+			},
+			"default": {
+				"id": "",
+				"title": ""
+			},
+			"id": "collection"
+		},
+		{
+			"type": "card_input",
+			"label": {
+				"zh_CN": "标题",
+				"en_US": "Title"
+			},
+			"id": "title",
+			"default": "New Arrivals"
+		},
+		{
+			"type": "card_text_editor",
+			"label": {
+				"zh_CN": "简短描述",
+				"en_US": "Short description"
+			},
+			"id": "detail",
+			"default": "bottom_center"
+		},
+		{
+			"type": "card_input_number",
+			"label": {
+				"zh_CN": "产品总数量",
+				"en_US": "Total product quantity"
+			},
+			"max": 1000,
+			"min": 1,
+			"id": "product_number",
+			"default": 8
+		},
+		{
+			"type": "card_slider",
+			"label": {
+				"zh_CN": "PC每排数量",
+				"en_US": "PC number per row"
+			},
+			"id": "pc_number",
+			"max": "5",
+			"min": "3",
+			"default": "4"
+		},
+		{
+			"type": "card_slider",
+			"label": {
+				"zh_CN": "移动端每排数量",
+				"en_US": "Quantity per row on mobile terminal"
+			},
+			"id": "wap_number",
+			"max": "2",
+			"min": "1"
+		},
+		{
+			"type": "card_input",
+			"label": {
+				"zh_CN": "查看更多文案",
+				"en_US": "See more copywriting"
+			},
+			"id": "more_text"
+		}
+	],
+	"blocks": [],
+	"default": {
+		"settings": {
+			"collection": {
+				"id": "",
+				"title": ""
+			},
+			"title": "Collection",
+			"detail": "",
+			"is_fill": false,
+			"product_number": "8",
+			"pc_number": "4",
+			"wap_number": "2",
+			"more_text": "View More"
+		},
+		"blocks": []
+	},
+	"icon": "icon-zhuanjishangpin-1"
+}
+{% endschema %}

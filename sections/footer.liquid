@@ -1,0 +1,411 @@
+{% assign data = section.settings %}
+<div class="footer pt-5" style="--bg: {{ data.bg_color }};--color: {{ data.font_color }};">
+  <div class="footer_top mb-5">
+    <div class="container_wrapper">
+      <div class="content grid grid-cols-2 gap-[60px]">
+        {% include 'footer_menu',nav_id: data.nav.id %}
+      </div>
+      <div class="footer_news mt-[30px]">
+        {% if data.email_title != '' %}
+          <div class="email_title mb-3 font-bold">{{ data.email_title }}</div>
+        {% endif %}
+        {% if data.email_detail != '' %}
+          <div class="email_detail">{{ data.email_detail|html_content_filter }}</div>
+        {% endif %}
+        <div class="news_input mt-5">
+          <div class="input_wrap relative w-full flex items-center">
+            <input
+              class="w-full bg-transparent"
+              type="text"
+              placeholder="{{ lang.general.email }}"
+              id="footer_email_input"
+            >
+            <label class="input_label absolute left-[15px]" for="footer_email_input">{{ lang.general.email }}</label>
+            <button id="footer_newsletter_btn" class="w-[50px] cursor-pointer h-full flex justify-center items-center absolute right-0 bg-transparent">
+              <svg viewBox="0 0 14 10" width="15" height="25" fill="none" aria-hidden="true" focusable="false" role="presentation" class="icon icon-arrow" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor">
+                </path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      {% if data.is_currency %}
+        <div class="footer_currency mt-5">
+          <div class="container_wrapper flex justify-center">
+            {% include 'currency',position: 'top',is_currency_flag: data.is_currency_flag,color: data.font_color %}
+          </div>
+        </div>
+      {% endif %}
+
+	  <div class="sns_wrap flex justify-center mt-5">
+		{% include 'share_link', color: data.font_color, section: data %}
+	  </div>
+    </div>
+  </div>
+  {% if data.copyright != '' %}
+    <div class="copyright py-5 text-center">
+      <div class="container_wrapper text-[12px]">
+        {{ data.copyright | parse_variables|html_content_filter }}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+$(function() {
+
+  let dom = document.querySelector('footer .footer')
+  let color = window.customTemplateFunc.hexToRgba('{{ data.font_color }}')
+  dom.style.setProperty('--rgb-color', color );
+
+  const blockSubmitNewsletter = moi.throttle(function () {
+    var domEmail = `#footer_email_input`;
+    email = $(`#footer_email_input`).val();
+    if (email == "") {
+      moi.tooltip({
+        placement: "top",
+        el: domEmail,
+        timer: 5000,
+        space: 0,
+        content: "{{ lang.general.please_enter_a_valid_email_address }}",
+      });
+      return;
+    }
+    $isvalidemail =
+      /^((([a-z]|\d|[!#\$%&'\*\+\-\/=\?\^_`{\|}~]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+(\.([a-z]|\d|[!#\$%&'\*\+\-\/=\?\^_`{\|}~]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+)*)|((\x22)((((\x20|\x09)*(\x0d\x0a))?(\x20|\x09)+)?(([\x01-\x08\x0b\x0c\x0e-\x1f\x7f]|\x21|[\x23-\x5b]|[\x5d-\x7e]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(\\([\x01-\x09\x0b\x0c\x0d-\x7f]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]))))*(((\x20|\x09)*(\x0d\x0a))?(\x20|\x09)+)?(\x22)))@((([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])*([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])))\.)+(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])*([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])))$/i.test(
+        email
+      );
+    if (!$isvalidemail) {
+      moi.tooltip({
+        placement: "top",
+        el: domEmail,
+        timer: 1000,
+        space: 0,
+        content: "{{ lang.general.please_enter_a_valid_email_address }}",
+      });
+      return;
+    }
+    const load = moi.nodeShowLoading(
+      `#footer_newsletter_btn`,
+      "{{ section.settings.buttonColor }}"
+    );
+    moi.ajax({
+      url: "/module/newsletter",
+      type: "POST",
+      data: JSON.stringify({
+        email: email,
+      }),
+      dataType: "json",
+      cache: false,
+      complete: function () {
+        load.close();
+      },
+      success: function (res) {
+        if (res.data && res.data.data) {
+          if (res.data.new_customer) {
+            callback_generate_lead();
+          }
+          moi.message({
+            content: `{{ section.settings.newsletterTip|html_content_filter }}`,
+          });
+        } else {
+          moi.tooltip({
+            placement: "top",
+            el: domEmail,
+            timer: 1000,
+            space: 0,
+            content: "{{ lang.general.subscribe_failed }}",
+          });
+        }
+      },
+      error: function () {
+        moi.tooltip({
+          placement: "top",
+          el: domEmail,
+          timer: 1000,
+          space: 0,
+          content: "{{ lang.general.connection_fails_please_retry_refresh }}",
+        });
+      },
+    });
+  }, 3000);
+  $(`#footer_newsletter_btn`).click(function () {
+    blockSubmitNewsletter();
+  });
+  $(`#footer_email_input`).on("keydown", function (e) {
+    if (e.which === 13) {
+      blockSubmitNewsletter();
+    }
+  });
+})
+</script>
+
+{% schema %}
+{
+	"tag": "footer",
+	"class": "footer",
+	"is_global": true,
+	"name": {
+		"zh_CN": "底部",
+		"en_US": "Bottom"
+	},
+	"max_blocks": "0",
+	"settings": [
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "菜单导航设置",
+				"en_US": "Menu Navigation Settings"
+			}
+		},
+		{
+			"type": "card_nav",
+			"label": {
+				"zh_CN": "选择菜单",
+				"en_US": "Select menu"
+			},
+			"default": {
+				"id": "",
+				"title": ""
+			},
+			"id": "nav"
+		},
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "设置",
+				"en_US": "Settings"
+			}
+		},
+		{
+			"type": "card_input",
+			"label": {
+				"zh_CN": "订阅标题",
+				"en_US": "Subscription title"
+			},
+			"id": "email_title",
+			"default": "Subscribe to our emails"
+		},
+		{
+			"type": "card_text_editor",
+			"label": {
+				"zh_CN": "订阅描述",
+				"en_US": "Subscription description"
+			},
+			"id": "email_detail",
+			"default": "Sign up for exclusive updates, new arrivals & insider only discounts"
+		},
+		{
+			"type": "card_textarea",
+			"id": "newsletterTip",
+			"label": {
+				"zh_CN": "订阅成功文字",
+				"en_US": "Subscribe successful text"
+			},
+			"placeholder": {
+				"zh_CN": ""
+			},
+			"default": "Thank you for joining our mailing list!"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "货币切换",
+				"en_US": "Currency switch"
+			},
+			"id": "is_currency",
+			"default": "1"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "货币前展示国旗",
+				"en_US": "Display the national flag in front of the currency"
+			},
+			"id": "is_currency_flag",
+			"default": "1"
+		},
+		{
+			"type": "card_text_editor",
+			"label": {
+				"zh_CN": "底部版权",
+				"en_US": "Copyright at the bottom"
+			},
+			"id": "copyright",
+			"default": "©{{ date_year }} {{ storeConfig.name }} {{ current_domain }}",
+			"info": {
+				"zh_CN": "<p><a target='_blank' href='https://oemsaas.yuque.com/staff-sbl3ig/clazyz/exmzohc53i16spuo' style='color:#3590e9'>如何配置？</a></p>",
+				"en_US": "<p><a target='_blank' href='https://oemsaas.yuque.com/staff-sbl3ig/clazyz/exmzohc53i16spuo' style='color:#3590e9'>How to configure?</a></ p>"
+			}
+		},
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "颜色设置",
+				"en_US": "Color settings"
+			}
+		},
+		{
+			"type": "card_color",
+			"label": {
+				"zh_CN": "背景颜色",
+				"en_US": "Background color"
+			},
+			"default": "#f6f6f6",
+			"id": "bg_color"
+		},
+		{
+			"type": "card_color",
+			"label": {
+				"zh_CN": "字体颜色",
+				"en_US": "Font color"
+			},
+			"default": "#323232",
+			"id": "font_color"
+		},
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "SNS账号",
+				"en_US": "SNS account"
+			}
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Facebook",
+				"en_US": "Facebook"
+			},
+			"id": "is_facebook"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Twitter",
+				"en_US": "Twitter"
+			},
+			"id": "is_twitter"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Pinterest",
+				"en_US": "Pinterest"
+			},
+			"id": "is_pinterest"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Instagram",
+				"en_US": "Instagram"
+			},
+			"id": "is_instagram"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Snapchat",
+				"en_US": "SnaPChat"
+			},
+			"id": "is_snapchat"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Tiktok",
+				"en_US": "Tiktok"
+			},
+			"id": "is_tiktok"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Tumblr",
+				"en_US": "Tumblr"
+			},
+			"id": "is_tumblr"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Linkedin",
+				"en_US": "Linkedin"
+			},
+			"id": "is_linkedin"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Youtube",
+				"en_US": "Youtube"
+			},
+			"id": "is_youtube"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Vimeo",
+				"en_US": "Vimeo"
+			},
+			"id": "is_vimeo"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "VK",
+				"en_US": "VK"
+			},
+			"id": "is_vk"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "Whatsapp",
+				"en_US": "Whatsapp"
+			},
+			"id": "is_whatsapp"
+		},
+		{
+            "type": "card_switch",
+            "label": {
+                "zh_CN": "Line",
+                "en_US": "Line"
+            },
+            "id": "is_line"
+        }
+	],
+	"blocks": [],
+	"default": {
+		"settings": {
+			"nav": {
+				"id": "",
+				"title": ""
+			},
+			"email_title": "Subscribe to our emails",
+			"email_detail": "Sign up for exclusive updates, new arrivals &amp; insider only discounts",
+			"newsletterTip": "Thank you for joining our mailing list!",
+			"bg_color": "#ffffff",
+			"font_color": "#323232",
+			"is_currency": true,
+			"is_currency_flag": false,
+			"copyright": "©{{ date_year }} {{ storeConfig.name }} {{ current_domain }}",
+			"is_facebook": true,
+			"is_twitter": true,
+			"is_pinterest": true,
+			"is_instagram": true,
+			"is_snapchat": true,
+			"is_tiktok": false,
+			"is_tumblr": false,
+			"is_linkedin": false,
+			"is_youtube": false,
+			"is_vimeo": false,
+			"is_vk": false,
+			"is_whatsapp": false,
+			"is_line": false
+		},
+		"blocks": []
+	}
+}
+{% endschema %}

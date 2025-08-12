@@ -1,0 +1,2078 @@
+{
+	"global_setting": [
+		{
+			"name": {
+				"zh_CN": "常规",
+				"en_US": "Routine"
+			},
+			"settings": [
+				{
+					"type": "card_header",
+					"label": {
+						"en_US": "Routine",
+						"zh_CN": "常规"
+					}
+				},
+				{
+					"type": "card_input_number",
+					"id": "general_layout_spacing",
+					"max": 200,
+					"min": 0,
+					"label": {
+						"en_US": "Block spacing",
+						"zh_CN": "积木块间距"
+					},
+					"info": {
+						"zh_CN": "内容宽度单位为px",
+						"en_US": "Content width in px"
+					},
+					"default": 40
+				},
+				{
+					"type": "card_input_number",
+					"max": 1400,
+					"min": 1000,
+					"id": "general_layout_width",
+					"label": {
+						"en_US": "Content width",
+						"zh_CN": "内容宽度"
+					},
+					"info": {
+						"zh_CN": "内容宽度单位为px",
+						"en_US": "Content width in px"
+					},
+					"default": "1200"
+				},
+				{
+					"type": "card_input_number",
+					"max": 30,
+					"min": 0,
+					"id": "button_border_radius",
+					"label": {
+						"en_US": "Button rounded corners",
+						"zh_CN": "按钮圆角"
+					},
+					"info": {
+						"zh_CN": "内容宽度单位为px",
+						"en_US": "Content width in px"
+					},
+					"default": 40
+				},
+				{
+					"type": "card_input_number",
+					"max": 150,
+					"min": 0,
+					"id": "full_container_padding",
+					"label": {
+						"en_US": "Block full screen blank on both sides",
+						"zh_CN": "积木块全屏两边留白"
+					},
+					"info": {
+						"zh_CN": "内容宽度单位为px",
+						"en_US": "Content width in px"
+					},
+					"default": "50"
+				},
+				{
+					"type": "card_switch",
+					"label": {
+						"zh_CN": "转场动画",
+						"en_US": "Transition"
+					},
+					"info": {
+						"zh_CN": "启用后，页面加载未完成（包括图片）时将显示转场动画。建议设置店铺 Logo 为转场图片",
+						"en_US": "Enable this option to display a transition animation when the page loads. It is recommended to set the store logo as the transition image."
+					},
+					"default": false,
+					"id": "page_load_open"
+				},
+				{
+					"type": "card_image",
+					"label": {
+						"zh_CN": "转场图片",
+						"en_US": "Transition"
+					},
+					"default": {
+						"src": "",
+						"alt": ""
+					},
+					"info": {
+						"zh_CN": "尺寸建议：112*112px",
+						"en_US": "Size: 112*112px"
+					},
+					"id": "page_load_image"
+				}
+			]
+		},
+		{
+			"name": {
+				"en_US": "Color",
+				"zh_CN": "颜色"
+			},
+			"settings": [
+				{
+					"type": "card_header",
+					"label": {
+						"en_US": "Color",
+						"zh_CN": "颜色"
+					}
+				},
+				{
+					"type": "card_color",
+					"id": "cart_icon_bg_color",
+					"label": {
+						"en_US": "Cart button icon background color",
+						"zh_CN": "购物车按钮图标背景颜色"
+					},
+					"default": "#002655",
+					"key": "1-1"
+				},
+				{
+					"type": "card_color",
+					"id": "cart_icon_color",
+					"label": {
+						"en_US": "Cart button icon color",
+						"zh_CN": "购物车按钮图标颜色"
+					},
+					"default": "#ffffff",
+					"key": "1-2"
+				},
+				{
+					"type": "card_color",
+					"id": "page_background_color",
+					"label": {
+						"en_US": "Page background",
+						"zh_CN": "页面背景"
+					},
+					"default": "#fff"
+				},
+				{
+					"type": "card_color",
+					"id": "title_color",
+					"label": {
+						"en_US": "Title",
+						"zh_CN": "标题"
+					},
+					"default": "#1D1F21"
+				},
+				{
+					"type": "card_color",
+					"id": "main_color",
+					"label": {
+						"en_US": "The text",
+						"zh_CN": "正文"
+					},
+					"default": "#323232"
+				},
+				{
+					"type": "card_color",
+					"id": "detail_color",
+					"label": {
+						"en_US": "Short description",
+						"zh_CN": "简短描述"
+					},
+					"default": "#666666"
+				},
+				{
+					"type": "card_color",
+					"id": "buying_parice_color",
+					"label": {
+						"en_US": "Current price",
+						"zh_CN": "现价"
+					},
+					"default": "#D21936"
+				},
+				{
+					"type": "card_color",
+					"id": "original_price_color",
+					"label": {
+						"en_US": "Original price",
+						"zh_CN": "原价"
+					},
+					"default": "#999"
+				},
+				{
+					"type": "card_header",
+					"label": {
+						"en_US": "Button",
+						"zh_CN": "按钮"
+					}
+				},
+				{
+					"type": "card_color",
+					"id": "main_button_bg",
+					"label": {
+						"en_US": "Main button background",
+						"zh_CN": "主要按钮背景"
+					},
+					"default": "#FF7E00"
+				},
+				{
+					"type": "card_color",
+					"id": "main_button_color",
+					"label": {
+						"en_US": "Primary button font",
+						"zh_CN": "主要按钮字体"
+					},
+					"default": "#ffffff"
+				},
+				{
+					"type": "card_color",
+					"id": "secondary_button_bg",
+					"label": {
+						"en_US": "Secondary button background",
+						"zh_CN": "次要按钮背景"
+					},
+					"default": "#ffffff"
+				},
+				{
+					"type": "card_color",
+					"id": "secondary_button_color",
+					"label": {
+						"en_US": "Secondary button font & border",
+						"zh_CN": "次要按钮字体&边框"
+					},
+					"default": "#FF7E00"
+				}
+			]
+		},
+		{
+			"name": {
+				"en_US": "Font",
+				"zh_CN": "字体"
+			},
+			"settings": [
+				{
+					"type": "card_header",
+					"label": {
+						"en_US": "Font",
+						"zh_CN": "字体"
+					}
+				},
+				{
+					"type": "card_font",
+					"id": "title_font",
+					"label": {
+						"zh_CN": "标题",
+						"en_US": "Title"
+					},
+					"default": {
+						"handle": "hind_n7",
+						"family": "Hind",
+						"style": "normal",
+						"weigth": 700,
+						"font_face": "@font-face {  font-family: 'Hind';  font-style: normal;  font-weight: 700;  font-display: swap;  src: url(https://fonts.gstatic.com/s/hind/v11/5aU19_a8oxmIfNJdERySjQ.woff2) format('woff2');}"
+					}
+				},
+				{
+					"type": "card_font",
+					"id": "general_font",
+					"label": {
+						"zh_CN": "正文",
+						"en_US": "The text"
+					},
+					"default": {
+						"handle": "hind_n4",
+						"family": "Hind",
+						"style": "normal",
+						"weigth": 400,
+						"font_face": "@font-face {  font-family: 'Hind';  font-style: normal;  font-weight: 400;  font-display: swap;  src: url(https://fonts.gstatic.com/s/hind/v11/5aU69_a8oxmIdGl4BA.woff2) format('woff2');}"
+					}
+				},
+				{
+					"type": "card_header",
+					"label": {
+						"en_US": "Font size",
+						"zh_CN": "字号"
+					}
+				},
+				{
+					"type": "card_slider",
+					"label": {
+						"zh_CN": "标题",
+						"en_US": "Title"
+					},
+					"id": "title_font_size",
+					"max": "60",
+					"unit": "px",
+					"min": "20",
+					"default": 24
+				},
+				{
+					"type": "card_slider",
+					"label": {
+						"zh_CN": "正文",
+						"en_US": "The text"
+					},
+					"id": "general_font_size",
+					"max": "20",
+					"min": "12",
+					"default": 16
+				},
+				{
+					"type": "card_slider",
+					"label": {
+						"zh_CN": "列表标题",
+						"en_US": "List title"
+					},
+					"id": "product_font_size",
+					"max": "30",
+					"min": "12",
+					"default": 15
+				},
+				{
+					"type": "card_slider",
+					"label": {
+						"zh_CN": "商品标题",
+						"en_US": "Product title"
+					},
+					"id": "big_product_font_size",
+					"max": "60",
+					"min": "20",
+					"default": 24
+				},
+				{
+					"type": "card_header",
+					"label": {
+						"en_US": "Word spacing",
+						"zh_CN": "字间距"
+					}
+				},
+				{
+					"type": "card_slider",
+					"label": {
+						"zh_CN": "标题字间距",
+						"en_US": "Headword spacing"
+					},
+					"id": "title_letter_spacing",
+					"max": "10",
+					"min": "0",
+					"default": "1px"
+				},
+				{
+					"type": "card_slider",
+					"label": {
+						"zh_CN": "菜单字间距",
+						"en_US": "Menu word spacing"
+					},
+					"id": "nav_letter_spacing",
+					"max": "10",
+					"min": "0",
+					"default": "1px"
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "商品",
+				"en_US": "Product"
+			},
+			"settings": [
+				{
+					"type": "card_header",
+					"label": {
+						"zh_CN": "折扣/优惠",
+						"en_US": "Discount/promotion"
+					}
+				},
+				{
+					"type": "card_switch",
+					"label": {
+						"zh_CN": "开启折扣标签",
+						"en_US": "Open discount tab"
+					},
+					"info": {
+						"zh_CN": "适用商品列表，在商品图上显示折扣标签；如您选择\"优惠金额\"，请选择后4种标签样式以优化显示",
+						"en_US": "Applicable to product lists, display discount labels on the product image; if you select \"Discount amount\", please select the last four tag styles to optimize display"
+					},
+					"default": true,
+					"id": "product_discount_label"
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "折扣标签",
+						"en_US": "Discount label"
+					},
+					"default": 2,
+					"id": "product_discount_label_type",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "显示优惠金额",
+								"en_US": "Show discount amount"
+							},
+							"value": 1
+						},
+						{
+							"label": {
+								"zh_CN": "显示优惠比例",
+								"en_US": "Show discount ratio"
+							},
+							"value": 2
+						}
+					]
+				},
+				{
+					"type": "card_radio_tag",
+					"label": {
+						"zh_CN": "标签样式",
+						"en_US": "Label style"
+					},
+					"id": "discount_label_style",
+					"option": [
+						{
+							"label": {
+								"zh_CN": ""
+							},
+							"value": "label_style_1",
+							"icon": "icon-Triangle_label"
+						},
+						{
+							"label": {
+								"zh_CN": ""
+							},
+							"value": "label_style_2",
+							"icon": "icon-Vertical_label"
+						},
+						{
+							"label": {
+								"zh_CN": ""
+							},
+							"value": "label_style_3",
+							"icon": "icon-Bevel_label"
+						},
+						{
+							"label": {
+								"zh_CN": ""
+							},
+							"value": "label_style_4",
+							"icon": "icon-Round_label"
+						},
+						{
+							"label": {
+								"zh_CN": ""
+							},
+							"value": "label_style_5",
+							"icon": "icon-Tag4"
+						},
+						{
+							"label": {
+								"zh_CN": ""
+							},
+							"value": "label_style_6",
+							"icon": "icon-Tag1"
+						},
+						{
+							"label": {
+								"zh_CN": ""
+							},
+							"value": "label_style_7",
+							"icon": "icon-Tag2"
+						},
+						{
+							"label": {
+								"zh_CN": ""
+							},
+							"value": "label_style_8",
+							"icon": "icon-Tag3"
+						}
+					],
+					"default": "label_style_4"
+				},
+				{
+					"type": "card_color",
+					"id": "discount_tag_bg",
+					"label": {
+						"en_US": "Label background",
+						"zh_CN": "标签背景"
+					},
+					"default": "#002655"
+				},
+				{
+					"type": "card_color",
+					"id": "discount_tag_color",
+					"label": {
+						"en_US": "Label text",
+						"zh_CN": "标签文字"
+					},
+					"default": "#fff"
+				},
+				{
+					"type": "card_switch",
+					"label": {
+						"zh_CN": "开启折扣风格",
+						"en_US": "Open discount style"
+					},
+					"info": {
+						"zh_CN": "适用商品列表和详情页，在价格旁显示优惠信息",
+						"en_US": "Applicable to product list and details, display discount information on the price side"
+					},
+					"default": true,
+					"id": "product_discount_label_style_switch"
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "折扣风格",
+						"en_US": "Discount style"
+					},
+					"default": 1,
+					"id": "product_discount_label_style",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "显示优惠金额",
+								"en_US": "Show discount amount"
+							},
+							"value": 1
+						},
+						{
+							"label": {
+								"zh_CN": "显示优惠比例",
+								"en_US": "Show discount ratio"
+							},
+							"value": 2
+						}
+					]
+				},
+				{
+					"type": "card_header",
+					"label": {
+						"zh_CN": "评分",
+						"en_US": "Rating"
+					}
+				},
+				{
+					"type": "card_switch",
+					"label": {
+						"zh_CN": "显示评分",
+						"en_US": "Show rating"
+					},
+					"default": true,
+					"id": "product_is_score"
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "评分展示",
+						"en_US": "Rating display"
+					},
+					"default": 1,
+					"id": "product_is_score_number",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "展示评分星级",
+								"en_US": "Displaying review ratings"
+							},
+							"value": 1
+						},
+						{
+							"label": {
+								"zh_CN": "展示评分数量",
+								"en_US": "Displaying the number of reviews"
+							},
+							"value": 2
+						},
+						{
+							"label": {
+								"zh_CN": "展示评分星级（数量）",
+								"en_US": "Displaying the number of stars"
+							},
+							"value": 3
+						}
+					]
+				},
+				{
+					"type": "card_color",
+					"id": "product_score_uncheck_color",
+					"label": {
+						"zh_CN": "评分未选择颜色",
+						"en_US": "No color selected for rating"
+					},
+					"default": "#bbbbbb"
+				},
+				{
+					"type": "card_color",
+					"id": "product_score_selected_color",
+					"label": {
+						"zh_CN": "评分选择颜色",
+						"en_US": "Score select color"
+					},
+					"default": "#F8AD6B"
+				},
+				{
+					"type": "card_header",
+					"label": {
+						"zh_CN": "色卡",
+						"en_US": "Color card"
+					}
+				},
+				{
+					"type": "card_tags",
+					"label": {
+						"zh_CN": "色卡",
+						"en_US": "Color card"
+					},
+					"default": [],
+					"id": "product_sku_options"
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "色卡样式",
+						"en_US": "Color card style"
+					},
+					"info": {
+						"zh_CN": "<p><a target='_blank' href='https://oemsaas.yuque.com/staff-sbl3ig/clazyz/hwgrwgvf7zsbw2vc' style='color:#3590e9'>如何配置？</a></p>",
+						"en_US": "<p><a target='_blank' href='https://oemsaas.yuque.com/staff-sbl3ig/clazyz/hwgrwgvf7zsbw2vc' style='color:#3590e9'>How to configure?</a></p>"
+					},
+					"default": "image_text",
+					"id": "product_sku_style",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "图片+文字",
+								"en_US": "Image + Text"
+							},
+							"value": "image_text"
+						},
+						{
+							"label": {
+								"zh_CN": "仅图片",
+								"en_US": "Image only"
+							},
+							"value": "image"
+						},
+						{
+							"label": {
+								"zh_CN": "颜色",
+								"en_US": "Color"
+							},
+							"value": "color"
+						}
+					]
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "色卡大小",
+						"en_US": "Color card size"
+					},
+					"default": "mall",
+					"id": "product_sku_size",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "大",
+								"en_US": "Big"
+							},
+							"value": "big"
+						},
+						{
+							"label": {
+								"zh_CN": "小",
+								"en_US": "Small"
+							},
+							"value": "mall"
+						}
+					]
+				},
+				{
+					"type": "card_header",
+					"label": {
+						"zh_CN": "商品列表",
+						"en_US": "Product list"
+					}
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "\"商品描述\"为空时，细节选项卡",
+						"en_US": "Details TAB when \"Product Description\" is empty"
+					},
+					"default": "show",
+					"id": "desctiption_null",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "正常显示",
+								"en_US": "Normal display"
+							},
+							"value": "show"
+						},
+						{
+							"label": {
+								"zh_CN": "隐藏",
+								"en_US": "Hidden"
+							},
+							"value": "hide"
+						}
+					],
+					"key": "3-18"
+				},
+				{
+					"type": "card_switch",
+					"label": {
+						"zh_CN": "开启快速预览",
+						"en_US": "Enable quick preview"
+					},
+					"default": true,
+					"id": "product_preview"
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "快速弹窗风格",
+						"en_US": "Quick popover style"
+					},
+					"default": "simple",
+					"id": "product_quickview_type",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "简易版",
+								"en_US": "Easy version"
+							},
+							"value": "simple"
+						},
+						{
+							"label": {
+								"zh_CN": "标准版",
+								"en_US": "Standard Edition"
+							},
+							"value": "normal"
+						}
+					]
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "强制图片尺寸",
+						"en_US": "Force image size"
+					},
+					"default": "0",
+					"id": "product_size",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "原始",
+								"en_US": "Primitive"
+							},
+							"value": "0"
+						},
+						{
+							"label": {
+								"zh_CN": "正方形(1:1)",
+								"en_US": "Square (1:1)"
+							},
+							"value": "11"
+						},
+						{
+							"label": {
+								"zh_CN": "长方形(3:4)",
+								"en_US": "The rectangle (3:4)"
+							},
+							"value": "34"
+						},
+						{
+							"label": {
+								"zh_CN": "竖长方形(2:3)",
+								"en_US": "Vertical rectangle (2:3)"
+							},
+							"value": "23"
+						},
+						{
+							"label": {
+								"zh_CN": "竖长方形(1:2)",
+								"en_US": "Vertical rectangle (1:2)"
+							},
+							"value": "12"
+						}
+					]
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "商品列表图片填充规则",
+						"en_US": "Product list image filling rules"
+					},
+					"default": "cover",
+					"id": "producr_image_fit",
+					"info": {
+						"zh_CN": "仅在强制图片尺寸非\"原始\"时生效",
+						"en_US": "Only when the forced image size is not \"original\""
+					},
+					"option": [
+						{
+							"label": {
+								"zh_CN": "自适应长边中心显示",
+								"en_US": "Adaptive long side center display"
+							},
+							"value": "contain"
+						},
+						{
+							"label": {
+								"zh_CN": "图片自适应中心显示",
+								"en_US": "Picture adaptive center display"
+							},
+							"value": "cover"
+						},
+						{
+							"label": {
+								"zh_CN": "图片铺满",
+								"en_US": "picture-covered"
+							},
+							"value": "fill"
+						}
+					]
+				},
+				{
+					"type": "card_switch",
+					"label": {
+						"zh_CN": "鼠标滑上显示第二张商品图",
+						"en_US": "Mouseover shows the second product map"
+					},
+					"default": true,
+					"id": "product_move_two"
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "商品标题样式",
+						"en_US": "Product title style"
+					},
+					"default": "hide",
+					"id": "product_title_style",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "完全显示",
+								"en_US": "Full display"
+							},
+							"value": "auto"
+						},
+						{
+							"label": {
+								"zh_CN": "超过一行隐藏",
+								"en_US": "More than one line hidden"
+							},
+							"value": "hide"
+						},
+						{
+							"label": {
+								"zh_CN": "超过两行隐藏",
+								"en_US": "More than two lines hidden"
+							},
+							"value": "hide2"
+						}
+					]
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "商品列表图片展示",
+						"en_US": "Product list image display"
+					},
+					"default": "0",
+					"id": "product_img_list_type",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "隐藏",
+								"en_US": "Hide"
+							},
+							"value": "0"
+						},
+						{
+							"label": {
+								"zh_CN": "显示色卡图片",
+								"en_US": "Show color card image"
+							},
+							"value": "1"
+						},
+						{
+							"label": {
+								"zh_CN": "显示所有主图",
+								"en_US": "Show all main images"
+							},
+							"value": "2"
+						}
+					]
+				},
+				{
+					"type": "card_switch",
+					"label": {
+						"zh_CN": "移动端商品名称",
+						"en_US": "Mobile product name"
+					},
+					"default": true,
+					"id": "product_title_model"
+				},
+				{
+					"type": "card_header",
+					"label": {
+						"zh_CN": "商品详情页",
+						"en_US": "Product Details Page"
+					}
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "强制图片尺寸",
+						"en_US": "Force image size"
+					},
+					"default": "0",
+					"id": "product_details_size",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "原始",
+								"en_US": "Primitive"
+							},
+							"value": "0"
+						},
+						{
+							"label": {
+								"zh_CN": "正方形(1:1)",
+								"en_US": "Square (1:1)"
+							},
+							"value": "11"
+						},
+						{
+							"label": {
+								"zh_CN": "长方形(3:4)",
+								"en_US": "The rectangle (3:4)"
+							},
+							"value": "34"
+						},
+						{
+							"label": {
+								"zh_CN": "竖长方形(2:3)",
+								"en_US": "Vertical rectangle (2:3)"
+							},
+							"value": "23"
+						},
+						{
+							"label": {
+								"zh_CN": "竖长方形(1:2)",
+								"en_US": "Vertical rectangle (1:2)"
+							},
+							"value": "12"
+						}
+					]
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "商品详情页图片填充规则",
+						"en_US": "Product details page image filling rules"
+					},
+					"default": "cover",
+					"info": {
+						"zh_CN": "仅在强制图片尺寸非\"原始\"时生效",
+						"en_US": "Only when the forced image size is not \"original\""
+					},
+					"id": "producr_details_fit",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "自适应长边中心显示",
+								"en_US": "Adaptive long side center display"
+							},
+							"value": "contain"
+						},
+						{
+							"label": {
+								"zh_CN": "图片自适应中心显示",
+								"en_US": "Picture adaptive center display"
+							},
+							"value": "cover"
+						},
+						{
+							"label": {
+								"zh_CN": "图片铺满",
+								"en_US": "picture-covered"
+							},
+							"value": "fill"
+						}
+					]
+				},
+				{
+					"type": "card_header",
+					"label": {
+						"zh_CN": "其他",
+						"en_US": "Other"
+					}
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "商品属性样式",
+						"en_US": "Product property style"
+					},
+					"default": "default",
+					"id": "product_option_type",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "默认",
+								"en_US": "Default"
+							},
+							"value": "default"
+						},
+						{
+							"label": {
+								"zh_CN": "下拉框",
+								"en_US": "Drop down box"
+							},
+							"value": "select"
+						},
+						{
+							"label": {
+								"zh_CN": "变体列表",
+								"en_US": "Show all"
+							},
+							"value": "all"
+						},
+						{
+							"label": {
+								"zh_CN": "批量加购",
+								"en_US": "Buy in bulk"
+							},
+							"value": "multiple"
+						}
+					],
+					"info": {
+						"zh_CN": "\"批量加购\"样式下，勿安装\"商品自定义属性\"应用",
+						"en_US": "\"Buy in bulk\" style Do not install \"Product custom attribute\" application"
+					}
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "商品sku布局",
+						"en_US": "Product sku layout"
+					},
+					"option": [
+						{
+							"label": {
+								"zh_CN": "居中",
+								"en_US": "In the center"
+							},
+							"value": "product_flex_center"
+						},
+						{
+							"label": {
+								"zh_CN": "居左",
+								"en_US": "To the left"
+							},
+							"value": "product_flex_left"
+						}
+					],
+					"default": "product_flex_left",
+					"id": "product_right_float"
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "购物按钮控制",
+						"en_US": "Shopping button control"
+					},
+					"default": "show",
+					"id": "product_shopping_btn",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "全部显示",
+								"en_US": "Show all"
+							},
+							"value": "show"
+						},
+						{
+							"label": {
+								"zh_CN": "全部隐藏",
+								"en_US": "All hidden"
+							},
+							"value": "hide"
+						},
+						{
+							"label": {
+								"zh_CN": "加购",
+								"en_US": "Add purchase"
+							},
+							"value": "add"
+						},
+						{
+							"label": {
+								"zh_CN": "快速购买",
+								"en_US": "Quick buy"
+							},
+							"value": "buy"
+						}
+					]
+				},
+				{
+					"type": "card_switch",
+					"label": {
+						"zh_CN": "数量选择器",
+						"en_US": "Quantity selector"
+					},
+					"default": true,
+					"id": "product_quantity"
+				},
+				{
+					"type": "card_input_number",
+					"max": 99,
+					"min": 1,
+					"id": "product_quantity_number",
+					"label": {
+						"zh_CN": "数量默认购物值",
+						"en_US": "Quantity default shopping value"
+					},
+					"info": {
+						"zh_CN": "该配置只有显示数量选择器生效",
+						"en_US": "This configuration only applies to the display quantity selector"
+					},
+					"default": 1
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "供应商显示选择",
+						"en_US": "Supplier Display Selection"
+					},
+					"default": "0",
+					"id": "supplier_display_selection",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "不显示",
+								"en_US": "Not Display"
+							},
+							"value": "0"
+						},
+						{
+							"label": {
+								"zh_CN": "显示统一名称",
+								"en_US": "Display Unified Name"
+							},
+							"value": "1"
+						},
+						{
+							"label": {
+								"zh_CN": "商品配置名称",
+								"en_US": "Product Configuration Name"
+							},
+							"value": "2"
+						}
+					]
+				},
+				{
+					"type": "card_input",
+					"label": {
+						"zh_CN": "供应商名称",
+						"en_US": "Supplier Name"
+					},
+					"info": {
+						"zh_CN": "当选择统一名称时，才会生效",
+						"en_US": "When the unified name is selected, it will take effect"
+					},
+					"id": "supplier_name",
+					"default": ""
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "社交媒体",
+				"en_US": "Social media"
+			},
+			"settings": [
+				{
+					"type": "card_header",
+					"label": {
+						"zh_CN": "账号",
+						"en_US": "Account number"
+					}
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_facebook",
+					"label": {
+						"zh_CN": "Facebook link",
+						"en_US": "Facebook link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Facebook链接",
+						"en_US": "Please enter the Facebook link"
+					},
+					"default": "https://www.facebook.com"
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_twitter",
+					"label": {
+						"zh_CN": "Twitter link",
+						"en_US": "Twitter link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Twitter链接",
+						"en_US": "Please enter a Twitter link"
+					},
+					"default": "https://www.twitter.com"
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_pinterest",
+					"label": {
+						"zh_CN": "Pinterest link",
+						"en_US": "Pinterest link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Pinterest链接",
+						"en_US": "Please enter a Pinterest link"
+					},
+					"default": "https://www.pinterest.com"
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_instagram",
+					"label": {
+						"zh_CN": "Instagram link",
+						"en_US": "Instagram link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Instagram链接",
+						"en_US": "Please enter Instagram link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_snapchat",
+					"label": {
+						"zh_CN": "Snapchat link",
+						"en_US": "SnaPChat link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Snapchat链接",
+						"en_US": "Please enter the SnaPChat link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_tiktok",
+					"label": {
+						"zh_CN": "Tiktok link",
+						"en_US": "Tiktok link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Tiktok链接",
+						"en_US": "Please enter the Tiktok link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_tumblr",
+					"label": {
+						"zh_CN": "Tumblr link",
+						"en_US": "Tumblr link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Tumblr链接",
+						"en_US": "Please enter the Tumblr link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_linkedin",
+					"label": {
+						"zh_CN": "Linkedin link",
+						"en_US": "Linkedin link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Linkedin链接",
+						"en_US": "Please enter a Linkedin link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_youtube",
+					"label": {
+						"zh_CN": "Youtube link",
+						"en_US": "Youtube link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Youtube链接",
+						"en_US": "Please enter the Youtube link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_vimeo",
+					"label": {
+						"zh_CN": "Vimeo link",
+						"en_US": "Vimeo link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Vimeo链接",
+						"en_US": "Please enter Vimeo link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_vk",
+					"label": {
+						"zh_CN": "VK link",
+						"en_US": "VK link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入VK链接",
+						"en_US": "Please enter the VK link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_whatsapp",
+					"label": {
+						"zh_CN": "Whatsapp link",
+						"en_US": "Whatsapp link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Whatsapp链接",
+						"en_US": "Please enter the Whatsapp link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_input",
+					"id": "sns_link_line",
+					"label": {
+						"zh_CN": "Line link",
+						"en_US": "Line link"
+					},
+					"placeholder": {
+						"zh_CN": "请输入Line链接",
+						"en_US": "Please enter the Line link"
+					},
+					"default": ""
+				},
+				{
+					"type": "card_image",
+					"id": "sns_link_default_image",
+					"label": {
+						"zh_CN": "分享图片",
+						"en_US": "Share image"
+					},
+					"default": {
+						"src": "",
+						"alt": ""
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "账户中心",
+				"en_US": "My Account"
+			},
+			"settings": [
+				{
+					"type": "card_header",
+					"label": {
+						"zh_CN": "购买设置",
+						"en_US": "Purchase Settings"
+					}
+				},
+				{
+					"type": "card_select",
+					"label": {
+						"zh_CN": "订单再次购买",
+						"en_US": "Order to buy again"
+					},
+					"default": "1",
+					"id": "store_config_buyagain",
+					"option": [
+						{
+							"label": {
+								"zh_CN": "开启",
+								"en_US": "On"
+							},
+							"value": "1"
+						},
+						{
+							"label": {
+								"zh_CN": "关闭",
+								"en_US": "Close"
+							},
+							"value": "2"
+						}
+					]
+				}
+			]
+		}
+	],
+	"pages_setting": [
+		{
+			"name": {
+				"zh_CN": "首页",
+				"en_US": "Home page"
+			},
+			"route": "index/index",
+			"max_block": 40,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "block_image",
+					"fixed": "",
+					"name": {
+						"zh_CN": "单图",
+						"en_US": "Single image"
+					}
+				},
+				{
+					"type": "block_collection_list",
+					"fixed": "",
+					"name": {
+						"zh_CN": "专辑商品",
+						"en_US": "Album merchandise"
+					}
+				},
+				{
+					"type": "block_picture_list",
+					"fixed": "",
+					"name": {
+						"zh_CN": "图片列表",
+						"en_US": "Picture List"
+					}
+				},
+				{
+					"type": "block_collection",
+					"fixed": "",
+					"name": {
+						"zh_CN": "专辑列表",
+						"en_US": "Collection list"
+					}
+				},
+				{
+					"type": "block_blank",
+					"fixed": "",
+					"name": {
+						"zh_CN": "空白积木块",
+						"en_US": "Blank building block"
+					}
+				},
+				{
+					"type": "block_slogan",
+					"fixed": "",
+					"name": {
+						"zh_CN": "slogan",
+						"en_US": "Slogan"
+					}
+				},
+				{
+					"type": "block_blank",
+					"fixed": "",
+					"name": {
+						"zh_CN": "空白积木块",
+						"en_US": "Blank building block"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "商品详情页",
+				"en_US": "Product details page"
+			},
+			"route": "product/detail",
+			"max_block": 40,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "product_detail",
+					"fixed": "",
+					"name": {
+						"zh_CN": "商品详情",
+						"en_US": "Product details"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "专辑列表",
+				"en_US": "Collection list"
+			},
+			"route": "collection/list",
+			"max_block": 3,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "collection_list",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "专辑列表",
+						"en_US": "Collection list"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "专辑详情",
+				"en_US": "Collection Details"
+			},
+			"route": "collection/detail",
+			"max_block": 20,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "collection_detail",
+					"fixed": "",
+					"name": {
+						"zh_CN": "专辑详情",
+						"en_US": "Collection Details"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "活动专题列表",
+				"en_US": "Event Topic list"
+			},
+			"route": "topic/list",
+			"max_block": 3,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "topic_list",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "活动专题列表",
+						"en_US": "Event Topic list"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "活动专题详情",
+				"en_US": "Event Details"
+			},
+			"route": "topic/detail",
+			"max_block": 40,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "搜索页",
+				"en_US": "Search page"
+			},
+			"route": "search/detail",
+			"max_block": 12,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "search_detail",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "搜索页",
+						"en_US": "Search page"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "优惠码列表页",
+				"en_US": "Coupon list page"
+			},
+			"route": "coupon/list",
+			"max_block": 20,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "coupons_list",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "优惠券列表",
+						"en_US": "Coupon list"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "优惠码详情页",
+				"en_US": "Coupon detail page"
+			},
+			"route": "coupon/detail",
+			"max_block": 20,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "coupons_detail",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "优惠券详情",
+						"en_US": "Coupon details"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "满减活动列表页",
+				"en_US": "Promotion list page"
+			},
+			"route": "promotion/list",
+			"max_block": 20,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "promotion_list",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "活动列表",
+						"en_US": "Promotion list"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "满减活动详情页",
+				"en_US": "Promotion detail page"
+			},
+			"route": "promotion/detail",
+			"max_block": 20,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "promotion_detail",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "活动详情",
+						"en_US": "Promotion detail"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "博客列表",
+				"en_US": "Blog list"
+			},
+			"route": "blog/list",
+			"max_block": 12,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "blog_list",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "博客列表",
+						"en_US": "Blog list"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "博客详情页",
+				"en_US": "Blog detail page"
+			},
+			"route": "blog/detail",
+			"max_block": 40,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "blog_detail",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "博客详情页",
+						"en_US": "Blog detail page"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "博客专辑列表",
+				"en_US": "Blog album list"
+			},
+			"route": "news/list",
+			"max_block": 20,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "blog_collection",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "博客专辑列表",
+						"en_US": "Blog album list"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "博客专辑详情页",
+				"en_US": "Blog collection detail"
+			},
+			"route": "news/detail",
+			"max_block": 20,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "blog_collection_detail",
+					"fixed": "require",
+					"name": {
+						"zh_CN": "博客专辑详情页",
+						"en_US": "Blog collection detail"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		},
+		{
+			"name": {
+				"zh_CN": "404页",
+				"en_US": "404 page"
+			},
+			"route": "module/notfound",
+			"max_block": 20,
+			"route_handle": "",
+			"layout": true,
+			"sections": [
+				{
+					"type": "header",
+					"fixed": "top",
+					"name": {
+						"zh_CN": "页头",
+						"en_US": "Page header"
+					}
+				},
+				{
+					"type": "footer",
+					"fixed": "bottom",
+					"name": {
+						"zh_CN": "页尾",
+						"en_US": "Page footer"
+					}
+				}
+			]
+		}
+	],
+	"blocks_setting": [
+		{
+			"type": "card_header",
+			"name": {
+				"en_US": "material",
+				"zh_CN": "基础积木"
+			},
+			"sections": [
+				{
+					"name": {
+						"zh_CN": "图片列表",
+						"en_US": "Picture List"
+					},
+					"type": "block",
+					"icon": "icon-dantu",
+					"routes": [],
+					"id": "block_picture_list"
+				}
+			]
+		},
+		{
+			"type": "card_header",
+			"name": {
+				"en_US": "material",
+				"zh_CN": "商品块"
+			},
+			"sections": []
+		},
+		{
+			"type": "card_header",
+			"name": {
+				"en_US": "material",
+				"zh_CN": "运营类"
+			},
+			"sections": []
+		}
+	],
+	"default_blocks_setting": {
+		"mode": "",
+		"exclude_block_ids": [
+			"",
+			""
+		]
+	}
+}

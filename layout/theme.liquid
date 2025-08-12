@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="{{langName|default:'en-US'}}" dir="{{langName | lang_direction }}">
+
+
+  <head>
+    {% include 'header_content' %}
+    {{ 'public.js' | public_assets_dir_content }}
+    <link rel="stylesheet" type="text/css" href="{{ 'theme.css' | public_asset_abs_dir_url }}">
+    <link rel="stylesheet" type="text/css" href="{{ 'account.css' | public_asset_abs_dir_url }}">
+    <link rel="stylesheet" type="text/css" href="{{ 'vendor.css' | public_asset_abs_dir_url }}">
+    <link rel="stylesheet" type="text/css" href="{{ 'nishomee_theme.css' | asset_abs_dir_url }}">
+    {% include product_option %}
+    {% include add_to_cart_popup %}
+    {% get_script_content route={template_route} scope=0 position=0 %}
+  </head>
+
+  <body class="--body-style">
+    {% include 'body_top_plugin' %}
+    <header id="card-header">
+      {% if template == "index" %}
+        {% section 'header',section:theme_config.global.sections.header,cached:true ,cache_key:'header_index' %}
+    {% else %}
+        {% section 'header',section:theme_config.global.sections.header,cached:true ,cache_key:'header_other' %}
+    {% endif %}
+    </header>
+    <main class="main-content" id="MainContent">
+      {% template %}
+    </main>
+    <footer id="card-footer">
+      {% section 'footer',section:theme_config.global.sections.footer %}
+    </footer>
+
+    <div class="minicart">
+      <div class="minicart_wrapper">
+        <div class="minicart_top">
+          {{ lang.cart.list.shopping_cart }}
+          <a class="close_btn" href="javascript:void(0);">
+            {% include icon_close ,{width:'20',height:'20'} %}
+          </a>
+        </div>
+        <div class="plugin-cart_layer-header"></div>
+        <div class="minicart_mid"></div>
+        <div class="plugin-cart_layer-footer"></div>
+
+      </div>
+    </div>
+
+    <div id="card-scritp" style="display: none;"></div>
+    <script type="text/javascript">
+      document.addEventListener('DOMContentLoaded', (event) => {
+        $(".product_view").on("click", quickview);
+        $('html,body').find('img[data-src]').each(function() {
+          addLazyImages($(this))
+        })
+        {% if theme_config.global.product_img_list_type != 0 %}
+          let productDetail = new shopProduct({})
+          productDetail.renderProductImgList()
+          productDetail = null
+        {% endif %}
+      })
+    </script>
+
+    {% if is_theme_edit == 1 %}
+      {% include 'theme_preview' %}
+    {% endif %}
+
+    <script src="{{ 'nishomee20_app.js' | asset_abs_dir_url }}"></script>
+
+    {% get_script_content route={template_route} scope=0 position=1 %}
+
+  </body>
+
+</html>

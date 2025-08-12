@@ -1,0 +1,330 @@
+{% assign router = section.router | default: routes.current_route %}
+{% if section.settings.is_index_board and router == 'index/index' and section.settings.is_board %}
+  {% assign showBoard = true %}
+{% elsif section.settings.is_index_board == false and section.settings.is_board %}
+  {% assign showBoard = true %}
+{% else %}
+  {% assign showBoard = false %}
+{% endif %}
+
+{% assign data = section.settings %}
+
+{% get_nav nav_id={section.settings.nav.id} %}
+{% assign header_nav = nav %}
+
+{% if showBoard %}
+  <div id="top-bar" class="mercado-libre-top-bar" style="--bg-color: var(--ml-primary-yellow); --text-color: var(--ml-dark-gray);">
+    <div class="container_wrapper text-center py-3 {% if data.is_currency %}flex justify-between {% else %} md:grid md:grid-cols-[1fr_auto_1fr] {% endif %}">
+	
+	{%- unless data.is_currency -%}
+		<div class="justify-self-start hidden md:block"></div>
+	{%- endunless -%}	
+      <a href="{{ data.board_link | setUrlDataFrom:data_from }}" class="inline-flex items-center justify-self-center">{{ data.board_text }} </a>
+	  <div class="plugin-container-tabbar hidden md:block   {% if data.is_currency %} ml-auto {% else %}justify-self-end {% endif %}"></div>
+
+
+	  {% if data.is_currency %}
+        <div class="currency_wrapper">
+            {% include 'currency',is_currency_flag: data.is_currency_flag,color: data.board_font %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% include 'oem_header', data: data, header_nav: header_nav %}
+
+{% include 'mobile_nav', data: data, header_nav: header_nav %}
+
+<script>
+$(function(){
+  let dom = document.querySelector('#card-header')
+  if (dom) {
+    // Apply MercadoLibre color scheme
+    let mlColor = window.customTemplateFunc ? 
+      window.customTemplateFunc.hexToRgba('var(--ml-info-blue)') : 
+      '52, 131, 250'; // Fallback RGB for MercadoLibre blue
+    dom.style.setProperty('--rgb-color', mlColor);
+    
+    // Set MercadoLibre CSS custom properties
+    dom.style.setProperty('--header-bg', 'var(--ml-white)');
+    dom.style.setProperty('--header-text', 'var(--ml-dark-gray)');
+    dom.style.setProperty('--header-border', 'var(--ml-border-gray)');
+  }
+  
+  // Initialize mobile menu functionality
+  const mobileToggle = document.querySelector('.mobile-menu-toggle');
+  const mobileNav = document.querySelector('.mobile-nav');
+  const overlay = document.querySelector('.mobile-nav-overlay');
+  
+  if (mobileToggle && mobileNav) {
+    mobileToggle.addEventListener('click', function() {
+      mobileNav.classList.toggle('active');
+      if (overlay) overlay.classList.toggle('active');
+    });
+    
+    if (overlay) {
+      overlay.addEventListener('click', function() {
+        mobileNav.classList.remove('active');
+        overlay.classList.remove('active');
+      });
+    }
+  }
+})
+</script>
+
+{% schema %}
+{
+	"tag": "",
+	"class": "header",
+	"is_global": true,
+	"name": {
+		"zh_CN": "头部",
+		"en_US": "Header"
+	},
+	"max_blocks": "0",
+	"settings": [
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "菜单导航设置",
+				"en_US": "Menu Navigation Settings"
+			}
+		},
+		{
+			"type": "card_nav",
+			"label": {
+				"zh_CN": "选择菜单",
+				"en_US": "Select menu"
+			},
+			"default": {
+				"id": "",
+				"title": ""
+			},
+			"id": "nav"
+		},
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "公告栏",
+				"en_US": "Bulletin board"
+			}
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "开启公告栏",
+				"en_US": "Turn on the bulletin board"
+			},
+			"id": "is_board",
+			"default": true
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "仅首页显示公告栏",
+				"en_US": "Display bulletin board only on home page"
+			},
+			"id": "is_index_board"
+		},
+		{
+			"type": "card_input",
+			"label": {
+				"zh_CN": "公告栏文案",
+				"en_US": "Bulletin board copy"
+			},
+			"id": "board_text",
+			"default": "We Free Shipping Worldwide."
+		},
+		{
+			"type": "card_page_link",
+			"label": {
+				"zh_CN": "公告栏链接",
+				"en_US": "Bulletin board link"
+			},
+			"default": {
+				"type": "",
+				"title": "",
+				"url": ""
+			},
+			"id": "board_link"
+		},
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "顶部LOGO与图片",
+				"en_US": "Top LOGO and image"
+			}
+		},
+		{
+			"type": "card_image",
+			"label": {
+				"zh_CN": "pc端logo图片",
+				"en_US": "Logo image on PC"
+			},
+			"id": "pc_logo_pic",
+			"default": ""
+		},
+		{
+			"type": "card_slider",
+			"label": {
+				"zh_CN": "pc端logo图片宽度",
+				"en_US": "Logo image width on PC"
+			},
+			"id": "pc_logo_w",
+			"max": "400",
+			"unit": "px",
+			"min": "0",
+			"default": 60
+		},
+		{
+			"type": "card_image",
+			"label": {
+				"zh_CN": "移动端logo图片",
+				"en_US": "Mobile logo image"
+			},
+			"id": "wap_logo_pic",
+			"default": ""
+		},
+		{
+			"type": "card_slider",
+			"label": {
+				"zh_CN": "移动端logo图片宽度",
+				"en_US": "Mobile logo image width"
+			},
+			"id": "wap_logo_w",
+			"max": "200",
+			"unit": "px",
+			"min": "0",
+			"default": 60
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "货币切换",
+				"en_US": "Currency switch"
+			},
+			"id": "is_currency",
+			"default": "1"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "货币前展示国旗",
+				"en_US": "Display the national flag in front of the currency"
+			},
+			"id": "is_currency_flag",
+			"default": "1"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "个人中心",
+				"en_US": "Personal center"
+			},
+			"id": "is_member",
+			"default": "1"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "搜索",
+				"en_US": "Search"
+			},
+			"id": "is_search",
+			"default": "1"
+		},
+		{
+			"type": "card_input",
+			"label": {
+				"zh_CN": "搜索底纹",
+				"en_US": "Search shading"
+			},
+			"id": "search_placeholder",
+			"default": "Search"
+		},
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "颜色设置",
+				"en_US": "Color Settings"
+			}
+		},
+		{
+			"type": "card_color",
+			"label": {
+				"zh_CN": "公告栏字体",
+				"en_US": "Bulletin board font"
+			},
+			"id": "board_font",
+			"default": "#002655"
+		},
+		{
+			"type": "card_color",
+			"label": {
+				"zh_CN": "公告栏背景",
+				"en_US": "Bulletin board background"
+			},
+			"id": "board_bg",
+			"default": "#fff5e4"
+		},
+		{
+			"type": "card_color",
+			"label": {
+				"zh_CN": "导航栏背景",
+				"en_US": "Navigation bar background"
+			},
+			"id": "nav_bg",
+			"default": "#ffffff"
+		},
+		{
+			"type": "card_color",
+			"label": {
+				"zh_CN": "菜单项字体",
+				"en_US": "Menu item font"
+			},
+			"id": "menu_color",
+			"default": "#323232"
+		}
+	],
+	"blocks": [],
+	"default": {
+		"settings": {
+			"nav": {
+				"id": "",
+				"title": ""
+			},
+			"is_board": true,
+			"is_index_board": false,
+			"board_text": "We Free Shipping Worldwide.",
+			"board_link": {
+				"type": 0,
+				"title": "",
+				"url": "",
+				"source_id": ""
+			},
+			"pc_logo_pic": {
+				"src": "",
+				"alt": ""
+			},
+			"pc_logo_w": 60,
+			"wap_logo_pic": {
+				"src": "",
+				"alt": ""
+			},
+			"wap_logo_w": 60,
+			"is_currency": false,
+			"is_currency_flag": false,
+			"is_member": true,
+			"is_search": true,
+			"board_font": "#002655",
+			"board_bg": "#FEF8E7",
+			"nav_bg": "#ffffff",
+			"search_placeholder": "Search",
+			"menu_color": "#323232"
+		},
+		"blocks": [],
+		"type": "header"
+	}
+}
+{% endschema %}

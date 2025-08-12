@@ -1,0 +1,226 @@
+{% assign data = section.settings %}
+{% capture container %}
+    {%- if data.is_fill -%}
+        full_container_wrapper
+    {%- else -%}
+        container_wrapper
+    {%- endif -%}
+{% endcapture %}
+
+<div class="block_collection">
+    <div class="{{ container }}">
+        {% include 'title',title: data.title,detail: data.detail %}
+        {% assign collection_ids = section.blocks | get_array_values: "collection" | get_array_values: "id" | join: "," %}
+        {% get_collections ids = {collection_ids} limit=100 collection_image=1 %}
+        <ul class="list grid gap-4 text-center" style="--pc-number: {{ data.pc_number }};">
+            {% if section.blocks.size > 0 %}
+                {% for block in section.blocks %}
+                    {% assign id = block.collection.id %}
+                    {% if collections[id].size > 1 %}
+                        {% assign collection = collections[id] %}
+                        {%- if collection.image_alt == "" -%}
+                            {% assign collection_alt = collection | image_alt:'collection'   %}
+                        {%- else -%}
+                            {% assign collection_alt = collection.image_alt %}
+                        {%- endif -%}
+                        <li class="list_item">
+                            <a class="block" href="/collections/{{ collection.handle }}">
+                                <div class="img_box">
+                                    {% include 'lazy_img',src: collection.src,alt: collection_alt,class: 'w-full object-cover' %}
+                                </div>
+								{% if data.show_title %}
+                                <div class="text_box">{{ collection.title | default: 'Collection title' }}</div>
+								{% endif %}
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="list_item">
+                            <a href="javascript:;">
+                                <div class="img_box">
+                                    {% include 'lazy_img',src: '',alt: '',class: 'w-full object-cover' %}
+                                </div>
+								{% if data.show_title %}
+                                <div class="text_box">Collection title</div>
+								{% endif %}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                {% for i in (1..data.pc_number) %}
+                    <li class="list_item">
+                        <a href="javascript:;">
+                            <div class="img_box">
+                                {% include 'lazy_img',src: '',alt: '',class: 'w-full object-cover' %}
+                            </div>
+							{% if data.show_title %}
+                            <div class="text_box">Collection title</div>
+							{% endif %}
+                        </a>
+                    </li>
+                {% endfor %}
+            {% endif %}
+        </ul>
+        {% if data.more_text != '' %}
+        <div class="public_more_box text-center">
+            <a href="/collections" class="secondary_btn">{{ data.more_text }}</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% schema %}
+{
+	"tag": "section",
+	"class": "block_collection",
+	"is_global": false,
+	"name": {
+		"zh_CN": "专辑列表",
+		"en_US": "Collection list"
+	},
+	"max_blocks": "20",
+	"settings": [
+		{
+			"type": "card_header",
+			"label": {
+				"zh_CN": "设置",
+				"en_US": "Settings"
+			}
+		},
+        {
+			"type": "card_switch",
+			"label": {
+				"zh_CN": "宽度铺满",
+				"en_US": "Spread the width"
+			},
+			"id": "is_fill",
+			"default": "false"
+		},
+		{
+			"type": "card_input",
+			"id": "title",
+			"label": {
+				"zh_CN": "标题",
+				"en_US": "Title"
+			},
+			"placeholder": {
+				"zh_CN": "请输入标题",
+				"en_US": "Please enter title"
+			},
+			"default": "Collection List"
+		},
+		{
+			"type": "card_text_editor",
+			"id": "detail",
+			"label": {
+				"zh_CN": "简短描述",
+				"en_US": "Short description"
+			},
+			"placeholder": {
+				"zh_CN": "请输入描述",
+				"en_US": "Please enter a description"
+			},
+			"default": "Collection Detail"
+		},
+		{
+			"type": "card_switch",
+			"label": {
+			  "zh_CN": "显示专辑标题",
+			  "en_US": "Show collection title"
+			},
+			"default": true,
+			"id": "show_title"
+		},
+		{
+			"type": "card_slider",
+			"id": "pc_number",
+			"max": "5",
+			"min": "3",
+			"label": {
+				"zh_CN": "PC每排数量",
+				"en_US": "PC number per row"
+			},
+			"default": "3"
+		},
+		{
+			"type": "card_input",
+			"id": "more_text",
+			"label": {
+				"zh_CN": "查看更多文案",
+				"en_US": "Text of view more"
+			}
+		},
+        {
+			"type": "card_header",
+			"label": {
+				"zh_CN": "内容",
+				"en_US": "Content"
+			}
+		}
+	],
+	"blocks": [
+		{
+			"name": {
+				"zh_CN": "选择专辑",
+				"en_US": "Select collection"
+			},
+			"type": "collection-item",
+			"settings": [
+				{
+					"type": "card_collection",
+					"label": {
+						"zh_CN": "专辑",
+						"en_US": "Collection"
+					},
+					"default": {
+						"id": "",
+						"title": ""
+					},
+					"id": "collection"
+				}
+			]
+		}
+	],
+	"default": {
+		"settings": {
+            "is_fill": false,
+			"title": "Collection List",
+			"detail": "",
+			"show_title": true,
+			"pc_number": "4",
+			"more_text": ""
+		},
+		"blocks": [
+			{
+				"collection": {
+					"id": "",
+					"title": ""
+				},
+				"block_type": "collection-item"
+			},
+			{
+				"collection": {
+					"id": "",
+					"title": ""
+				},
+				"block_type": "collection-item"
+			},
+			{
+				"collection": {
+					"id": "",
+					"title": ""
+				},
+				"block_type": "collection-item"
+			},
+			{
+				"collection": {
+					"id": "",
+					"title": ""
+				},
+				"block_type": "collection-item"
+			}
+		]
+	},
+	"icon": "icon-shangpinpingpu1"
+}
+{% endschema %}

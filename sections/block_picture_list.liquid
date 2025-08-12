@@ -1,0 +1,176 @@
+{% assign data = section.settings %}
+{% capture container %}
+    {%- if data.is_fill -%}
+        full_container_wrapper
+    {%- else -%}
+        container_wrapper
+    {%- endif -%}
+{% endcapture %}
+
+<div class="block_picture_list">
+    <div class="{{ container }}">
+        {% include 'title',title: data.block_title,detail: data.block_detail %}
+        <ul class="list grid gap-4" style="--pc-number: {{ data.pc_number }};--wap-number: {{ data.wap_number }};">
+            {% for block in section.blocks %}
+                <li class="list_item">
+                    <a class="block overflow-hidden relative" href="{{ block.link | setUrlDataFrom:data_from }}">
+                        {% include 'lazy_img',src: block.image.src,alt: block.image.alt,class: 'w-full object-cover' %}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% schema %}
+    {
+        "class": "block_picture_list",
+        "is_global": false,
+        "icon": "icon-dantu",
+        "name": {
+            "zh_CN": "图片列表",
+            "en_US": "Picture List"
+        },
+        "max_blocks": 20,
+        "blocks": [
+            {
+                "name": {
+                    "zh_CN": "图片列表"
+                },
+                "type": "item",
+                "settings": [
+                    {
+                        "type": "card_image",
+                        "label": {
+                            "zh_CN": "图片",
+                            "en_Us": "Image"
+                        },
+                        "default": {
+                            "src": "",
+                            "alt": ""
+                        },
+                        "info": {
+                            "zh_CN": "建议宽度1000px以上，高度自适应",
+                            "en_Us": "Suggested width 1000px or more, height is adaptive"
+                        },
+                        "id": "image"
+                    },
+                    {
+                        "type": "card_page_link",
+                        "label": {
+                            "zh_CN": "跳转链接",
+                            "en_Us": "Link"
+                        },
+                        "default": {
+                            "type": "",
+                            "title": "",
+                            "url": ""
+                        },
+                        "id": "link"
+                    }
+                ]
+            }
+        ],
+        "settings": [
+            {
+                "type": "card_header",
+                "label": {
+                    "zh_CN": "设置"
+                }
+            },
+            {
+                "type": "card_switch",
+                "label": {
+                    "zh_CN": "宽度铺满",
+                    "en_US": "Spread the width"
+                },
+                "id": "is_fill",
+                "default": "false"
+            },
+            {
+                "type": "card_input",
+                "label": {
+                    "zh_CN": "标题"
+                },
+                "default": "",
+                "id": "block_title"
+            },
+            {
+                "type": "card_text_editor",
+                "label": {
+                    "zh_CN": "描述"
+                },
+                "id": "block_detail",
+                "default": ""
+            },
+            {
+                "type": "card_slider",
+                "id": "pc_number",
+                "max": "5",
+                "min": "2",
+                "label": {
+                    "zh_CN": "PC每排数量",
+                    "en_US": "PC number per row"
+                },
+                "default": "3"
+            },
+            {
+                "type": "card_slider",
+                "id": "wap_number",
+                "max": "2",
+                "min": "1",
+                "label": {
+                    "zh_CN": "移动端每排数量",
+                    "en_US": "WAP number per row"
+                },
+                "default": "2"
+            }
+        ],
+        "default": {
+            "settings": {
+                "is_fill": false,
+                "block_title": "",
+                "block_detail": "",
+                "pc_number": "3",
+                "wap_number": "2"
+            },
+            "blocks": [
+                {
+                    "image": {
+                        "src": "",
+                        "alt": ""
+                    },
+                    "link": {
+                        "type": "",
+                        "title": "",
+                        "url": ""
+                    },
+                    "block_type": "item"
+                },
+                {
+                    "image": {
+                        "src": "",
+                        "alt": ""
+                    },
+                    "link": {
+                        "type": "",
+                        "title": "",
+                        "url": ""
+                    },
+                    "block_type": "item"
+                },
+                {
+                    "image": {
+                        "src": "",
+                        "alt": ""
+                    },
+                    "link": {
+                        "type": "",
+                        "title": "",
+                        "url": ""
+                    },
+                    "block_type": "item"
+                }
+            ]
+        }
+    }
+{% endschema %}

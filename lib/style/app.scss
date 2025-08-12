@@ -1,0 +1,153 @@
+
+
+
+
+// MercadoLibre Theme Styles - Import Order Important
+@import "./modules/mercadolibre_variables";
+@import "./modules/mercadolibre_global";
+@import "./modules/mercadolibre_buttons";
+@import "./modules/mercadolibre_header";
+@import "./modules/mercadolibre_search";
+@import "./modules/mercadolibre_product_detail";
+@import "./modules/mercadolibre_mobile"; // Mobile optimizations last
+
+// Original Theme Styles
+@import "./modules/components/currency.scss";
+@import "./modules/components/oem_header.scss";
+@import "./modules/components/header_menu.scss";
+@import "./modules/components/search_box.scss";
+@import "./modules/components/mobile_nav.scss";
+@import "./modules/product_detail.scss";
+@import "./modules/block_image.scss";
+@import "./modules/block_collection.scss";
+@import "./modules/block_picture_list.scss";
+@import "./modules/components/footer_menu.scss";
+@import "./modules/block_slogan.scss";
+@import "./modules/collection_product.scss";
+@import "./modules/block_collection_list.scss";
+@import "./modules/footer.scss";
+
+/* MercadoLibre Global Style Overrides */
+
+// Override original theme styles with MercadoLibre values
+html {
+  font-size: 16px;
+  font-family: var(--ml-font-family);
+}
+
+.html_hide {
+  overflow: hidden;
+}
+
+// MercadoLibre Block Title Styles
+.block_title {
+  margin-bottom: $ml-spacing-xl;
+  
+  h2 {
+    font-weight: $ml-font-weight-semibold;
+    font-family: var(--ml-font-family);
+    color: var(--ml-dark-gray);
+    
+    @media (max-width: $ml-mobile) {
+      font-size: $ml-font-size-xl !important;
+    }
+  }
+  
+  .block_detail {
+    margin-top: $ml-spacing-base;
+    color: var(--ml-medium-gray);
+  }
+}
+
+.block_title_custom {
+  margin-bottom: $ml-spacing-xl;
+  position: relative;
+  
+  h2 {
+    color: var(--ml-dark-gray);
+    font-family: var(--ml-font-family);
+    font-weight: $ml-font-weight-semibold;
+    font-size: $ml-font-size-xxl;
+
+    @media (max-width: $ml-mobile) {
+      font-size: $ml-font-size-xl;
+    }
+    
+    .title_more {
+      padding: $ml-spacing-xs 0;
+      font-size: $ml-font-size-base;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: $ml-font-weight-normal;
+      color: var(--ml-info-blue);
+    }
+  }
+
+  .block_detail {
+    color: var(--ml-medium-gray);
+    margin-top: $ml-spacing-base;
+  }
+}
+
+// MercadoLibre Price Styles
+.general-price {
+  color: var(--ml-dark-gray);
+  white-space: nowrap;
+  font-size: $ml-font-size-xl;
+  font-weight: $ml-font-weight-light;
+}
+
+.general-oldprice {
+  text-decoration: line-through;
+  color: var(--ml-medium-gray);
+  white-space: nowrap;
+  font-weight: $ml-font-weight-normal;
+  font-size: $ml-font-size-sm;
+  margin-left: $ml-spacing-sm;
+}
+
+// MercadoLibre Typography Utilities
+.public_title_color {
+  color: var(--ml-dark-gray);
+}
+
+.public_title {
+  font-family: var(--ml-font-family);
+  font-weight: $ml-font-weight-semibold;
+  font-size: $ml-font-size-xxl;
+  color: var(--ml-dark-gray);
+  
+  @media (max-width: $ml-mobile) {
+    font-size: $ml-font-size-xl;
+  }
+}
+
+.title_family {
+  font-family: var(--ml-font-family);
+  font-weight: $ml-font-weight-medium;
+  color: var(--ml-dark-gray);
+}
+
+.public_more_box {
+  margin-top: $ml-spacing-base;
+  
+  a {
+    margin: 0;
+    color: var(--ml-info-blue);
+    
+    &:hover {
+      color: darken($ml-info-blue, 10%);
+    }
+  }
+}
+
+.block_default_product_recommend .swiper {
+  text-align: left !important;
+}
+
+  @media screen and (max-width: 768px) {
+#app_googletranslate-wrap-static {
+  padding: 20px 18px 20px 25px !important;
+
+}
+}

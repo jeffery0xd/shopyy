@@ -1,0 +1,216 @@
+/* MercadoLibre Search Box Styles */
+@import 'mercadolibre_variables';
+
+.search-box-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+  
+  .search-form {
+    display: flex;
+    align-items: center;
+    position: relative;
+    
+    .search-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 50px 0 $ml-spacing-base;
+      border: 2px solid var(--ml-border-gray);
+      border-radius: $ml-border-radius-base;
+      font-size: $ml-font-size-base;
+      font-family: $ml-font-family;
+      background: var(--ml-white);
+      color: var(--ml-dark-gray);
+      transition: all 0.2s ease;
+      
+      &:focus {
+        outline: none;
+        border-color: var(--ml-info-blue);
+        box-shadow: 0 0 0 2px rgba($ml-info-blue, 0.15);
+      }
+      
+      &::placeholder {
+        color: var(--ml-medium-gray);
+        font-style: italic;
+      }
+      
+      @media (max-width: $ml-mobile) {
+        height: 40px;
+        font-size: $ml-font-size-sm;
+        padding: 0 45px 0 $ml-spacing-sm;
+      }
+    }
+    
+    .search-button {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 40px;
+      background: var(--ml-info-blue);
+      border: none;
+      border-radius: 0 $ml-border-radius-sm $ml-border-radius-sm 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      
+      &:hover {
+        background: darken($ml-info-blue, 8%);
+      }
+      
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba($ml-info-blue, 0.3);
+      }
+      
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--ml-white);
+      }
+      
+      @media (max-width: $ml-mobile) {
+        width: 40px;
+        height: 36px;
+        
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: $ml-spacing-sm;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      fill: var(--ml-medium-gray);
+      pointer-events: none;
+      
+      @media (max-width: $ml-mobile) {
+        width: 16px;
+        height: 16px;
+        left: $ml-spacing-xs;
+      }
+    }
+  }
+  
+  // Search suggestions dropdown
+  .search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--ml-white);
+    border: 1px solid var(--ml-border-gray);
+    border-top: none;
+    border-radius: 0 0 $ml-border-radius-base $ml-border-radius-base;
+    box-shadow: $ml-shadow-lg;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+    
+    &.active {
+      display: block;
+    }
+    
+    .suggestion-item {
+      padding: $ml-spacing-sm $ml-spacing-base;
+      cursor: pointer;
+      border-bottom: 1px solid var(--ml-light-gray);
+      font-size: $ml-font-size-sm;
+      color: var(--ml-dark-gray);
+      
+      &:hover {
+        background: var(--ml-light-gray);
+      }
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      .suggestion-icon {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        margin-right: $ml-spacing-sm;
+        fill: var(--ml-medium-gray);
+        vertical-align: middle;
+      }
+      
+      .suggestion-text {
+        vertical-align: middle;
+      }
+    }
+  }
+}
+
+// Mobile search optimization
+@media (max-width: $ml-mobile) {
+  .search-box-wrapper {
+    margin: 0;
+  }
+  
+  .search-box {
+    .search-form {
+      .search-input {
+        border-radius: $ml-border-radius-lg;
+      }
+      
+      .search-button {
+        border-radius: 0 $ml-border-radius-lg $ml-border-radius-lg 0;
+      }
+    }
+  }
+}
+
+// Search in header specific styles
+.header-search-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  margin: 0 $ml-spacing-lg;
+  
+  @media (max-width: $ml-mobile) {
+    margin: 0 $ml-spacing-sm;
+  }
+}
+
+// Special MercadoLibre search styling
+.ml-search {
+  .search-input {
+    background: var(--ml-light-gray);
+    border: 1px solid transparent;
+    
+    &:focus {
+      background: var(--ml-white);
+      border-color: var(--ml-info-blue);
+    }
+  }
+  
+  .search-button {
+    background: var(--ml-primary-yellow);
+    color: var(--ml-dark-gray);
+    
+    &:hover {
+      background: darken($ml-primary-yellow, 8%);
+    }
+    
+    svg {
+      fill: var(--ml-dark-gray);
+    }
+  }
+}

@@ -1,0 +1,371 @@
+/* MercadoLibre Style Product Detail Page */
+@import 'mercadolibre_variables';
+
+// Product Detail Container
+.product_detail_default {
+  font-family: $ml-font-family;
+  color: $ml-dark-gray;
+  background: $ml-white;
+  margin: 0 auto;
+  
+  // Product Grid Layout - MercadoLibre Style
+  .product-warp {
+    margin: $ml-spacing-lg auto 0 auto;
+    max-width: var(--general_layout_width);
+    background: $ml-white;
+    border-radius: $ml-border-radius-lg;
+    box-shadow: $ml-shadow-base;
+    padding: $ml-spacing-lg;
+    
+    @media (max-width: $ml-mobile) {
+      margin: $ml-spacing-base auto 0 auto;
+      padding: $ml-spacing-base;
+      box-shadow: none;
+      border-radius: 0;
+    }
+  }
+  
+  // Product Left - Image Area (MercadoLibre Gallery Style)
+  .product-left {
+    position: relative;
+    background: $ml-white;
+    border: 1px solid $ml-border-gray;
+    border-radius: $ml-border-radius-base;
+    padding: $ml-spacing-base;
+    
+    @media (max-width: $ml-mobile) {
+      border: none;
+      padding: 0;
+      margin-bottom: $ml-spacing-base;
+    }
+  }
+  
+  // Product Right - Info Area
+  .product-right {
+    padding-left: $ml-spacing-xl;
+    
+    @media (max-width: $ml-mobile) {
+      padding-left: 0;
+      padding-top: $ml-spacing-base;
+    }
+  }
+  
+  // Product Title - MercadoLibre Style
+  .product-name {
+    margin-bottom: $ml-spacing-base;
+    
+    h1 {
+      font-size: $ml-font-size-xxl;
+      font-weight: $ml-font-weight-normal;
+      color: $ml-dark-gray;
+      line-height: 1.2;
+      margin: 0 0 $ml-spacing-sm 0;
+      
+      @media (max-width: $ml-mobile) {
+        font-size: $ml-font-size-xl;
+      }
+    }
+  }
+  
+  // Product Subtitle
+  .product-info-subtitle {
+    font-size: $ml-font-size-base;
+    color: $ml-medium-gray;
+    margin-bottom: $ml-spacing-sm;
+    font-weight: $ml-font-weight-normal;
+  }
+  
+  // Product Description
+  .product-info-describe {
+    font-size: $ml-font-size-sm;
+    color: $ml-medium-gray;
+    line-height: 1.4;
+    margin-bottom: $ml-spacing-base;
+  }
+  
+  // Price Area - MercadoLibre Style
+  .product-price {
+    margin-bottom: $ml-spacing-base;
+    
+    .product-price-number {
+      font-size: $ml-font-size-xxxl;
+      font-weight: $ml-font-weight-light;
+      color: $ml-dark-gray;
+      
+      @media (max-width: $ml-mobile) {
+        font-size: $ml-font-size-xxl;
+      }
+    }
+    
+    .product-price-market {
+      font-size: $ml-font-size-base;
+      color: $ml-medium-gray;
+      text-decoration: line-through;
+      margin-left: $ml-spacing-sm;
+    }
+    
+    .product-price-discount {
+      display: inline-block;
+      background: $ml-success-green;
+      color: $ml-white;
+      font-size: $ml-font-size-xs;
+      font-weight: $ml-font-weight-medium;
+      padding: $ml-spacing-xs $ml-spacing-sm;
+      border-radius: $ml-border-radius-sm;
+      margin-left: $ml-spacing-sm;
+      
+      &::before {
+        content: '';
+      }
+    }
+  }
+  
+  // Product Reviews and Stars - MercadoLibre Style
+  .cell-star {
+    display: flex;
+    align-items: center;
+    margin: $ml-spacing-base 0;
+    
+    .product-comment-fraction {
+      display: flex;
+      align-items: center;
+      
+      svg {
+        fill: $ml-primary-yellow;
+        margin-right: $ml-spacing-xs;
+        width: 16px;
+        height: 16px;
+      }
+      
+      span {
+        font-size: $ml-font-size-sm;
+        color: $ml-medium-gray;
+        margin-left: $ml-spacing-sm;
+        text-decoration: underline;
+        cursor: pointer;
+        
+        &:hover {
+          color: $ml-info-blue;
+        }
+      }
+    }
+  }
+  
+  // Buttons - MercadoLibre Style
+  .secondary_btn, .main_btn {
+    display: inline-block;
+    font-family: $ml-font-family;
+    font-size: $ml-font-size-base;
+    font-weight: $ml-font-weight-medium;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: $ml-border-radius-base;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: $ml-spacing-base $ml-spacing-xl;
+    min-width: 160px;
+    
+    @media (max-width: $ml-mobile) {
+      width: 100%;
+      margin-bottom: $ml-spacing-sm;
+    }
+    
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+  
+  .main_btn {
+    background: $ml-info-blue;
+    color: $ml-white;
+    border: 2px solid $ml-info-blue;
+    
+    &:hover {
+      background: darken($ml-info-blue, 5%);
+      border-color: darken($ml-info-blue, 5%);
+    }
+    
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($ml-info-blue, 0.2);
+    }
+  }
+  
+  .secondary_btn {
+    background: $ml-white;
+    color: $ml-info-blue;
+    border: 2px solid $ml-info-blue;
+    margin-right: $ml-spacing-base;
+    
+    &:hover {
+      background: $ml-light-blue;
+    }
+    
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($ml-info-blue, 0.2);
+    }
+    
+    @media (max-width: $ml-mobile) {
+      margin-right: 0;
+    }
+  }
+  
+  // Product Options/SKU Area
+  .product-sku {
+    border-top: 1px solid $ml-border-gray;
+    padding-top: $ml-spacing-lg;
+    margin-top: $ml-spacing-lg;
+    
+    @media (max-width: $ml-mobile) {
+      border-top: none;
+      padding-top: 0;
+    }
+    
+    .product-sku-name {
+      font-size: $ml-font-size-base;
+      font-weight: $ml-font-weight-medium;
+      color: $ml-dark-gray;
+      margin-bottom: $ml-spacing-sm;
+    }
+  }
+  
+  // Quantity Calculator - MercadoLibre Style
+  .product-calculator {
+    display: flex;
+    align-items: center;
+    border: 1px solid $ml-border-gray;
+    border-radius: $ml-border-radius-base;
+    background: $ml-white;
+    
+    .product-calculator-handle {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: $ml-light-gray;
+      border: none;
+      transition: background 0.2s ease;
+      
+      &:hover {
+        background: darken($ml-light-gray, 5%);
+      }
+      
+      &:first-child {
+        border-radius: $ml-border-radius-base 0 0 $ml-border-radius-base;
+      }
+      
+      &:last-child {
+        border-radius: 0 $ml-border-radius-base $ml-border-radius-base 0;
+      }
+      
+      svg {
+        width: 16px;
+        height: 16px;
+        fill: $ml-dark-gray;
+      }
+    }
+    
+    .product-calculator-value {
+      width: 60px;
+      height: 40px;
+      text-align: center;
+      border: none;
+      font-size: $ml-font-size-base;
+      font-weight: $ml-font-weight-medium;
+      color: $ml-dark-gray;
+      background: $ml-white;
+      
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+  
+  // Wishlist - MercadoLibre Style
+  .product-wishlist {
+    display: flex;
+    align-items: center;
+    font-size: $ml-font-size-sm;
+    color: $ml-medium-gray;
+    cursor: pointer;
+    
+    &:hover {
+      color: $ml-info-blue;
+    }
+    
+    svg {
+      width: 18px;
+      height: 18px;
+      margin-right: $ml-spacing-sm;
+      fill: currentColor;
+    }
+    
+    &.product-wishlist-active {
+      color: $ml-danger-red;
+    }
+  }
+  
+  // Mobile Specific Styles
+  @media (max-width: $ml-mobile) {
+    .product-grid {
+      display: block !important;
+    }
+    
+    .product-tabs-card, .product-info {
+      padding: 0 !important;
+    }
+    
+    .product-preview-wishlist {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: $ml-spacing-base;
+      right: $ml-spacing-base;
+      width: 40px;
+      height: 40px;
+      background: rgba($ml-white, 0.9);
+      border-radius: $ml-border-radius-round;
+      box-shadow: $ml-shadow-sm;
+    }
+  }
+}
+
+// Breadcrumb Navigation - MercadoLibre Style
+.product-router-nav {
+  background: $ml-light-gray;
+  border-bottom: 1px solid $ml-border-gray;
+  padding: $ml-spacing-base 0;
+  
+  .product-router-nav-warp {
+    margin: 0 auto;
+    max-width: var(--general_layout_width);
+    padding: 0 $ml-spacing-base;
+  }
+  
+  a {
+    color: $ml-info-blue;
+    font-size: $ml-font-size-sm;
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+    
+    &.on {
+      color: $ml-dark-gray;
+      font-weight: $ml-font-weight-medium;
+    }
+  }
+  
+  span {
+    color: $ml-medium-gray;
+    padding: 0 $ml-spacing-xs;
+  }
+  
+  @media (max-width: $ml-mobile) {
+    padding: $ml-spacing-sm $ml-spacing-base;
+  }
+}

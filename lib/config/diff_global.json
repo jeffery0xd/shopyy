@@ -1,0 +1,133 @@
+{
+	"addConfig": [
+		{
+			"type": "card_color",
+			"id": "cart_icon_bg_color",
+			"label": {
+				"en_US": "Cart button icon background color",
+				"zh_CN": "购物车按钮图标背景颜色"
+			},
+			"default": "#002655",
+			"key": "1-1"
+		},
+		{
+			"type": "card_color",
+			"id": "cart_icon_color",
+			"label": {
+				"en_US": "Cart button icon color",
+				"zh_CN": "购物车按钮图标颜色"
+			},
+			"default": "#ffffff",
+			"key": "1-2"
+		},
+		{
+			"type": "card_select",
+			"label": {
+				"zh_CN": "\"商品描述\"为空时，细节选项卡",
+				"en_US": "Details TAB when \"Product Description\" is empty"
+			},
+			"default": "show",
+			"id": "desctiption_null",
+			"option": [
+				{
+					"label": {
+						"zh_CN": "正常显示",
+						"en_US": "Normal display"
+					},
+					"value": "show"
+				},
+				{
+					"label": {
+						"zh_CN": "隐藏",
+						"en_US": "Hidden"
+					},
+					"value": "hide"
+				}
+			],
+			"key": "3-18"
+		}
+	],
+	"diffConfig": {
+		"title_font_size": {
+			"default": 24
+		},
+		"button_border_radius": {
+			"default": 40
+		},
+		"general_font_size": {
+			"default": 16
+		},
+		"main_button_bg": {
+			"default": "#FF7E00"
+		},
+		"producr_details_fit":{
+			"default": "cover"
+		},
+		"product_details_size":{
+			"default": "0"
+		},
+		"main_button_color": {
+			"default": "#ffffff"
+		},
+		"secondary_button_bg": {
+			"default": "#ffffff"
+		},
+		"secondary_button_color": {
+			"default": "#FF7E00"
+		},
+		"product_font_size": {
+			"default": 15
+		},
+		"product_right_float": {
+			"default": "product_flex_left"
+		},
+		"big_product_font_size": {
+			"default": 24
+		},
+		"main_color": {
+			"default": "#323232"
+		},
+		"product_size": {
+			"option": {
+				"1": {
+					"value": "11"
+				},
+				"2": {
+					"value": "34"
+				},
+				"3": {
+					"value": "23"
+				},
+				"4": {
+					"value": "12"
+				}
+			}
+		},
+		"general_layout_spacing": {
+			"default": 40
+		},
+		"title_font": {
+			"default": {
+				"handle": "hind_n7",
+				"family": "Hind",
+				"weigth": 700,
+				"font_face": "@font-face {  font-family: 'Hind';  font-style: normal;  font-weight: 700;  font-display: swap;  src: url(https://fonts.gstatic.com/s/hind/v11/5aU19_a8oxmIfNJdERySjQ.woff2) format('woff2');}"
+			}
+		},
+		"general_font": {
+			"default": {
+				"handle": "hind_n4",
+				"family": "Hind",
+				"font_face": "@font-face {  font-family: 'Hind';  font-style: normal;  font-weight: 400;  font-display: swap;  src: url(https://fonts.gstatic.com/s/hind/v11/5aU69_a8oxmIdGl4BA.woff2) format('woff2');}"
+			}
+		},
+		"discount_tag_bg": {
+			"default": "#002655"
+		},
+		"product_title_style": {
+			"default": "hide"
+		}
+	},
+	"diffTemplate": [],
+	"diffDefault": []
+}

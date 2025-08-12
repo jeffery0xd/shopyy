@@ -1,0 +1,84 @@
+.footer {
+  background-color: var(--bg);
+  color: var(--color);
+  a {
+    color: var(--color);
+  }
+  .footer_news {
+    text-align: center;
+    .email_title {
+      font-size: 20px;
+      font-family: var(--title_font_family);
+      font-style: var(--title_font_style);
+      font-weight: var(--title_font_weigth);
+      letter-spacing: var(--title_letter_spacing);
+      @media screen and (max-width: 767px) {
+        font-size: 18px;
+      }
+    }
+    .email_detail {
+      opacity: .75;
+      @media screen and (max-width: 767px) {
+        font-size: 14px;
+      }
+    }
+    .news_input {
+     
+      .input_wrap {
+        margin: 0 auto;
+        max-width: 360px;
+        color: var(--color);
+        input {
+            padding: 15px;
+            padding-right: 50px;
+            box-sizing: border-box;
+            height: 45px;
+            position: relative;
+            box-shadow: 0 0 0 1px rgba(var(--rgb-color),.3);
+            border-radius: 7px;
+            &::placeholder {
+                color: transparent;
+            }
+            &:not(:placeholder-shown) {
+              padding: 15px !important;
+              padding-right: 50px !important;
+              & ~ .input_label {
+                display: none;
+              }
+            }
+            &:focus {
+              padding: 22px 15px 8px 15px;
+                & ~ .input_label {
+                  font-size: 10px;
+                  transform: translateY(-70%);
+                }
+            }
+            &:hover {
+              box-shadow: 0 0 0 2px rgba(var(--rgb-color),.3);
+          }
+        }
+        .input_label {
+            transition: all .1s ease;
+            color: rgba(var(--rgb-color),.75);
+        }
+        button {
+          color: rgba(var(--rgb-color),.75);
+        }
+    }
+    }
+  }
+  .copyright {
+    border-top: 1px solid rgba(var(--rgb-color),.08);
+  }
+  .zuui-share-link {
+    justify-content: center;
+    gap: 12px;
+    a {
+      margin-right: 0;
+    }
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+}

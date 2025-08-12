@@ -1,0 +1,8 @@
+.block_collection_list {
+    .list {
+        grid-template-columns: repeat(var(--pc-number), minmax(0, 1fr));
+        @media screen and (max-width: 767px) {
+            grid-template-columns: repeat(var(--mobile-number), minmax(0, 1fr));
+        }
+    }
+}

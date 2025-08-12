@@ -1,0 +1,182 @@
+[
+  {
+    "name": {
+      "zh_CN": "首页"
+    },
+    "route": "index/index",
+    "max_block": "40",
+    "route_handle": "",
+    "layout": true,
+    "sections": []
+  },
+  {
+    "name": {
+      "zh_CN": "商品详情页"
+    },
+    "route": "product/detail",
+    "max_block": 40,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "product_detail",
+        "fixed": "top",
+        "params": ""
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "专辑详情"
+    },
+    "route": "collection/detail",
+    "max_block": 40,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "collection_detail",
+        "fixed": "top",
+        "params": ""
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "专辑列表"
+    },
+    "route": "collection/list",
+    "max_block": 3,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "collection_list",
+        "fixed": "top",
+        "params": ""
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "活动专题列表"
+    },
+    "route": "topic/list",
+    "max_block": 3,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "topic_list",
+        "fixed": "top",
+        "params": ""
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "活动专题详情"
+    },
+    "route": "topic/detail",
+    "max_block": 40,
+    "route_handle": "",
+    "layout": true,
+    "sections": []
+  },
+  {
+    "name": {
+      "zh_CN": "搜索页"
+    },
+    "route": "search/detail",
+    "max_block": 40,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "search_detail",
+        "fixed": "top",
+        "params": ""
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "博客列表"
+    },
+    "route": "blog/list",
+    "max_block": 40,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "blog_list",
+        "fixed": "top",
+        "params": ""
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "优惠码列表页",
+      "en_US": "Coupon list page"
+    },
+    "route": "coupon/list",
+    "max_block": 20,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "coupons_list",
+        "fixed": "require"
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "优惠码详情页",
+      "en_US": "Coupon detail page"
+    },
+    "route": "coupon/detail",
+    "max_block": 20,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "coupons_detail",
+        "fixed": "require"
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "满减活动列表页",
+      "en_US": "Promotion list page"
+    },
+    "route": "promotion/list",
+    "max_block": 20,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "promotion_list",
+        "fixed": "require"
+      }
+    ]
+  },
+  {
+    "name": {
+      "zh_CN": "满减活动详情页",
+      "en_US": "Promotion detail page"
+    },
+    "route": "promotion/detail",
+    "max_block": 20,
+    "route_handle": "",
+    "layout": true,
+    "sections": [
+      {
+        "type": "promotion_detail",
+        "fixed": "require"
+      }
+    ]
+  }
+]

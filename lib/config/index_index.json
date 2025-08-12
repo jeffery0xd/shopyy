@@ -1,0 +1,230 @@
+[
+	{
+		"type": "block_image",
+		"fixed": "",
+		"params": {
+			"settings": {
+				"web_image": {
+					"src": "/uploads/themes/52088/cart/resources/20240506/bab4a5cf31227e05b78918f2031a1588.jpg",
+					"alt": ""
+				},
+				"mobile_image": {
+					"src": "/uploads/themes/52088/cart/resources/20240506/6f4e78b2fe321d55a005db261664d2d3.jpg",
+					"alt": ""
+				},
+				"slide_path": {
+					"type": 0,
+					"title": "",
+					"url": "",
+					"source_id": ""
+				},
+				"height": "middle",
+				"is_full": true,
+				"mask_transparent": "20",
+				"mask_color": null,
+				"title": "",
+				"content": "",
+				"text_position": "center",
+				"text_align": "center",
+				"text_size": "big",
+				"title_color": "#fff",
+				"content_color": "#fff",
+				"button_text": "",
+				"button_background_color": "#1D1F21",
+				"button_font_color": "#fff"
+			},
+			"blocks": []
+		}
+	},
+	{
+		"type": "block_collection_list",
+		"fixed": "",
+		"params": {
+			"settings": {
+				"collection": {
+					"id": "",
+					"title": "",
+					"handle": ""
+				},
+				"title": "Top Recommended",
+				"detail": "",
+				"is_fill": false,
+				"product_number": "8",
+				"pc_number": "4",
+				"wap_number": "2",
+				"more_text": "View More"
+			},
+			"blocks": []
+		}
+	},
+	{
+		"type": "block_picture_list",
+		"fixed": "",
+		"params": {
+			"settings": {
+				"is_fill": false,
+				"block_title": "",
+				"block_detail": "",
+				"pc_number": 2,
+				"wap_number": 1
+			},
+			"blocks": [
+				{
+					"image": {
+						"src": "/uploads/themes/52088/cart/resources/20240430/921c42d7559e14a7d07b03a5559db245.jpg",
+						"alt": ""
+					},
+					"link": {
+						"type": "",
+						"title": "",
+						"url": ""
+					},
+					"block_type": "item"
+				},
+				{
+					"image": {
+						"src": "/uploads/themes/52088/cart/resources/20240430/639752f9c7618e2bd7d5647860f993ab.jpg",
+						"alt": ""
+					},
+					"link": {
+						"type": "",
+						"title": "",
+						"url": ""
+					},
+					"block_type": "item"
+				}
+			]
+		}
+	},
+	{
+		"type": "block_collection",
+		"fixed": "",
+		"params": {
+			"settings": {
+				"is_fill": false,
+				"title": "Shop By Category",
+				"detail": "",
+				"show_title": true,
+				"pc_number": "4",
+				"more_text": ""
+			},
+			"blocks": [
+				{
+					"collection": {
+						"id": "",
+						"title": "",
+						"handle": ""
+					},
+					"block_type": "collection-item"
+				},
+				{
+					"collection": {
+						"id": "",
+						"title": "",
+						"handle": ""
+					},
+					"block_type": "collection-item"
+				},
+				{
+					"collection": {
+						"id": "",
+						"title": "",
+						"handle": ""
+					},
+					"block_type": "collection-item"
+				},
+				{
+					"collection": {
+						"id": "",
+						"title": "",
+						"handle": ""
+					},
+					"block_type": "collection-item"
+				}
+			]
+		}
+	},
+	{
+		"type": "block_blank",
+		"fixed": "",
+		"params": {
+			"settings": {
+				"pc_height": 40,
+				"mobile_height": 30,
+				"bg": ""
+			},
+			"blocks": []
+		}
+	},
+	{
+		"type": "block_slogan",
+		"fixed": "",
+		"params": {
+			"settings": {
+				"is_fill": false,
+				"padding": {
+					"top": 20,
+					"left": "0",
+					"right": "0",
+					"bottom": 20
+				},
+				"bg_color": "#002655",
+				"text_color": "#ffffff"
+			},
+			"blocks": [
+				{
+					"icon": "oemsaas-wuliu",
+					"image": {
+						"src": "",
+						"alt": ""
+					},
+					"title": "Worldwide Delivery",
+					"content": "",
+					"block_type": "slogan-item"
+				},
+				{
+					"icon": "oemsaas-xinyongka",
+					"image": {
+						"src": "",
+						"alt": ""
+					},
+					"title": "Safe Payment",
+					"content": "",
+					"block_type": "slogan-item"
+				},
+				{
+					"icon": "oemsaas-renzheng",
+					"image": {
+						"src": "",
+						"alt": ""
+					},
+					"title": "Buyer Protection",
+					"content": "",
+					"block_type": "slogan-item"
+				},
+				{
+					"icon": "oemsaas-xiaolian",
+					"image": {
+						"src": "",
+						"alt": ""
+					},
+					"title": "24/7 Service",
+					"content": "",
+					"block_type": "slogan-item"
+				}
+			]
+		}
+	},
+	{
+		"type": "block_blank",
+		"fixed": "",
+		"params": {
+			"settings": {
+				"pc_height": 10,
+				"mobile_height": 0,
+				"bg": ""
+			},
+			"blocks": []
+		}
+	}
+]

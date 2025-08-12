@@ -1,0 +1,219 @@
+/* MercadoLibre Button Styles */
+@import 'mercadolibre_variables';
+
+// Base button styles
+%ml-button-base {
+  display: inline-block;
+  font-family: $ml-font-family;
+  font-size: $ml-font-size-base;
+  font-weight: $ml-font-weight-medium;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  border-radius: $ml-border-radius-base;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: $ml-spacing-base $ml-spacing-xl;
+  min-width: 160px;
+  box-sizing: border-box;
+  
+  &:active {
+    transform: translateY(1px);
+  }
+  
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba($ml-info-blue, 0.2);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+  
+  // Mobile responsive
+  @media (max-width: $ml-mobile) {
+    width: 100%;
+    margin-bottom: $ml-spacing-sm;
+    padding: $ml-spacing-base;
+  }
+}
+
+// Primary Button (Buy Now)
+.ml-btn-primary {
+  @extend %ml-button-base;
+  background: $ml-info-blue;
+  color: $ml-white;
+  border: 2px solid $ml-info-blue;
+  
+  &:hover {
+    background: darken($ml-info-blue, 8%);
+    border-color: darken($ml-info-blue, 8%);
+  }
+}
+
+// Secondary Button (Add to Cart)
+.ml-btn-secondary {
+  @extend %ml-button-base;
+  background: $ml-white;
+  color: $ml-info-blue;
+  border: 2px solid $ml-info-blue;
+  
+  &:hover {
+    background: $ml-light-blue;
+  }
+}
+
+// Yellow Button (MercadoLibre Signature)
+.ml-btn-yellow {
+  @extend %ml-button-base;
+  background: $ml-primary-yellow;
+  color: $ml-dark-gray;
+  border: 2px solid $ml-primary-yellow;
+  font-weight: $ml-font-weight-semibold;
+  
+  &:hover {
+    background: darken($ml-primary-yellow, 10%);
+    border-color: darken($ml-primary-yellow, 10%);
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($ml-primary-yellow, 0.3);
+  }
+}
+
+// Success Button
+.ml-btn-success {
+  @extend %ml-button-base;
+  background: $ml-success-green;
+  color: $ml-white;
+  border: 2px solid $ml-success-green;
+  
+  &:hover {
+    background: darken($ml-success-green, 8%);
+    border-color: darken($ml-success-green, 8%);
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($ml-success-green, 0.2);
+  }
+}
+
+// Danger Button
+.ml-btn-danger {
+  @extend %ml-button-base;
+  background: $ml-danger-red;
+  color: $ml-white;
+  border: 2px solid $ml-danger-red;
+  
+  &:hover {
+    background: darken($ml-danger-red, 8%);
+    border-color: darken($ml-danger-red, 8%);
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($ml-danger-red, 0.2);
+  }
+}
+
+// Link Button
+.ml-btn-link {
+  background: transparent;
+  color: $ml-info-blue;
+  border: none;
+  padding: $ml-spacing-sm 0;
+  font-size: $ml-font-size-sm;
+  font-weight: $ml-font-weight-normal;
+  text-decoration: underline;
+  min-width: auto;
+  
+  &:hover {
+    color: darken($ml-info-blue, 10%);
+  }
+  
+  &:focus {
+    box-shadow: none;
+    outline: 2px solid $ml-info-blue;
+    outline-offset: 2px;
+  }
+}
+
+// Small Button
+.ml-btn-sm {
+  padding: $ml-spacing-sm $ml-spacing-base;
+  font-size: $ml-font-size-sm;
+  min-width: 120px;
+  
+  @media (max-width: $ml-mobile) {
+    min-width: auto;
+    width: auto;
+  }
+}
+
+// Large Button
+.ml-btn-lg {
+  padding: $ml-spacing-lg $ml-spacing-xxl;
+  font-size: $ml-font-size-lg;
+  font-weight: $ml-font-weight-semibold;
+  min-width: 200px;
+}
+
+// Button Group
+.ml-btn-group {
+  display: flex;
+  gap: $ml-spacing-base;
+  
+  @media (max-width: $ml-mobile) {
+    flex-direction: column;
+    gap: $ml-spacing-sm;
+  }
+  
+  .ml-btn-secondary {
+    @media (max-width: $ml-mobile) {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Floating Action Button
+.ml-btn-floating {
+  @extend %ml-button-base;
+  position: fixed;
+  bottom: $ml-spacing-xl;
+  right: $ml-spacing-xl;
+  width: 56px;
+  height: 56px;
+  min-width: auto;
+  border-radius: $ml-border-radius-round;
+  background: $ml-primary-yellow;
+  color: $ml-dark-gray;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $ml-shadow-lg;
+  z-index: 1000;
+  
+  &:hover {
+    background: darken($ml-primary-yellow, 10%);
+    box-shadow: $ml-shadow-xl;
+  }
+  
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  @media (max-width: $ml-mobile) {
+    bottom: $ml-spacing-lg;
+    right: $ml-spacing-lg;
+    width: 48px;
+    height: 48px;
+    
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}

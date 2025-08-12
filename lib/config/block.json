@@ -1,0 +1,37 @@
+{
+	"default_blocks_setting": {
+		"mode": "",
+		"exclude_block_ids": [
+			"",
+			""
+		]
+	},
+	"list": [
+		{
+			"type": "card_header",
+			"name": {
+				"en_US": "material",
+				"zh_CN": "基础积木"
+			},
+			"sections": [
+				"block_picture_list"
+			]
+		},
+		{
+			"type": "card_header",
+			"name": {
+				"en_US": "material",
+				"zh_CN": "商品块"
+			},
+			"sections": []
+		},
+		{
+			"type": "card_header",
+			"name": {
+				"en_US": "material",
+				"zh_CN": "运营类"
+			},
+			"sections": []
+		}
+	]
+}

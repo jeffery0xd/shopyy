@@ -1,0 +1,33 @@
+.search_form {
+    .input_wrap {
+        input {
+            padding: 0 50px 0 15px;
+            color: var(--menu-color);
+            box-shadow: 0 0 0 1px rgba(var(--rgb-color),.3);
+            &:hover {
+                box-shadow: 0 0 0 2px rgba(var(--rgb-color),.3);
+            }
+            &:focus {
+                box-shadow: 0 0 0 2px rgba(var(--rgb-color),1);
+            }
+        }
+        button {
+            color: var(--menu-color);
+        }
+    }
+    svg {
+        path {
+            fill: currentColor;
+        }
+    }
+}
+
+.pc_search_wrap {
+    .search_form {
+        .input_wrap {
+            input {
+                border-radius: var(--button_border_radius);
+            }
+        }
+    }
+}

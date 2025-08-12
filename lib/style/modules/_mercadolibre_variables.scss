@@ -1,0 +1,77 @@
+/* MercadoLibre Brand Colors and Variables */
+
+// Brand Colors - Official MercadoLibre Color Palette
+$ml-primary-yellow: #FFE600; // RGB(255, 230, 0) - 品牌主黄色
+$ml-primary-blue: #2D3277;   // RGB(45, 50, 119) - 品牌主蓝色
+$ml-white: #FFFFFF;          // 白色 - 忠诚、可信赖
+$ml-light-gray: #F5F5F5;     // 浅灰色背景
+$ml-medium-gray: #666666;    // 中灰色文字
+$ml-dark-gray: #333333;      // 深灰色文字
+$ml-border-gray: #E0E0E0;    // 边框灰色
+
+// Secondary Colors for UI Elements
+$ml-success-green: #00A650;   // 成功状态绿色
+$ml-danger-red: #E60000;      // 错误状态红色
+$ml-warning-orange: #FF9500;  // 警告状态橙色
+$ml-info-blue: #3483FA;       // 信息提示蓝色
+$ml-light-blue: #E6F7FF;      // 浅蓝色背景
+
+// Typography
+$ml-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+$ml-font-size-xs: 12px;
+$ml-font-size-sm: 14px;
+$ml-font-size-base: 16px;
+$ml-font-size-lg: 18px;
+$ml-font-size-xl: 20px;
+$ml-font-size-xxl: 24px;
+$ml-font-size-xxxl: 32px;
+
+// Font Weights
+$ml-font-weight-light: 300;
+$ml-font-weight-normal: 400;
+$ml-font-weight-medium: 500;
+$ml-font-weight-semibold: 600;
+$ml-font-weight-bold: 700;
+
+// Spacing
+$ml-spacing-xs: 4px;
+$ml-spacing-sm: 8px;
+$ml-spacing-base: 16px;
+$ml-spacing-lg: 24px;
+$ml-spacing-xl: 32px;
+$ml-spacing-xxl: 48px;
+
+// Border Radius
+$ml-border-radius-sm: 4px;
+$ml-border-radius-base: 6px;
+$ml-border-radius-lg: 8px;
+$ml-border-radius-xl: 12px;
+$ml-border-radius-round: 50%;
+
+// Shadows
+$ml-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+$ml-shadow-base: 0 2px 6px rgba(0, 0, 0, 0.1);
+$ml-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.15);
+$ml-shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+// Breakpoints for Mobile Responsiveness
+$ml-mobile: 768px;
+$ml-tablet: 1024px;
+$ml-desktop: 1200px;
+
+// CSS Custom Properties for Dynamic Usage
+:root {
+  --ml-primary-yellow: #{$ml-primary-yellow};
+  --ml-primary-blue: #{$ml-primary-blue};
+  --ml-white: #{$ml-white};
+  --ml-light-gray: #{$ml-light-gray};
+  --ml-medium-gray: #{$ml-medium-gray};
+  --ml-dark-gray: #{$ml-dark-gray};
+  --ml-border-gray: #{$ml-border-gray};
+  --ml-success-green: #{$ml-success-green};
+  --ml-danger-red: #{$ml-danger-red};
+  --ml-warning-orange: #{$ml-warning-orange};
+  --ml-info-blue: #{$ml-info-blue};
+  --ml-light-blue: #{$ml-light-blue};
+  --ml-font-family: #{$ml-font-family};
+}

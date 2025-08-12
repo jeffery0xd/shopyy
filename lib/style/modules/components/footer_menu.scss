@@ -1,0 +1,32 @@
+
+.meun_item{
+    .menu_title {
+        font-size: 20px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        a {
+            opacity: 1;
+        }
+        @media screen and (max-width: 767px) {
+            font-size: 18px;
+        }
+    }
+    .child_box{
+        .list_menu{
+            display: grid;
+            @media screen and (min-width: 768px) {
+                grid-template-columns: 50% 50%;
+            }
+            .menu_item{
+                a{
+                    padding: 8px 0;
+                    display: inline-flex;
+                    opacity: .75;
+                    @media screen and (max-width: 767px) {
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+    }
+}

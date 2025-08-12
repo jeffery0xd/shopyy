@@ -1,0 +1,405 @@
+/* MercadoLibre Mobile Optimizations */
+@import 'mercadolibre_variables';
+
+// Mobile-first responsive breakpoints
+$mobile-small: 375px;   // iPhone SE
+$mobile-medium: 414px;  // iPhone Pro Max
+$tablet-small: 768px;   // iPad Mini
+$tablet-large: 1024px;  // iPad Pro
+
+// Mobile Touch Optimizations
+@media (max-width: $ml-mobile) {
+  
+  // Improved Touch Targets (minimum 44px)
+  button, 
+  .btn, 
+  .ml-btn-primary, 
+  .ml-btn-secondary,
+  .product-calculator-handle,
+  .search-button,
+  a.action-item {
+    min-height: 44px;
+    min-width: 44px;
+    padding: $ml-spacing-sm $ml-spacing-base;
+    
+    // Larger tap area for small elements
+    &::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      z-index: -1;
+    }
+  }
+  
+  // Mobile Typography Optimizations
+  body {
+    font-size: 16px; // Prevents zoom on iOS
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  // Mobile Input Optimizations
+  input[type="text"],
+  input[type="email"],
+  input[type="search"],
+  textarea {
+    font-size: 16px; // Prevents zoom on iOS
+    border-radius: $ml-border-radius-base;
+    
+    &:focus {
+      transform: none; // Prevent iOS zoom
+    }
+  }
+  
+  // Mobile Header Optimizations
+  .header-search {
+    .search-input {
+      font-size: 16px; // Prevents zoom
+      height: 44px;
+    }
+    
+    .search-button {
+      width: 44px;
+      height: 44px;
+    }
+  }
+  
+  // Mobile Product Detail Optimizations
+  .product_detail_default {
+    .product-warp {
+      padding: $ml-spacing-base;
+      margin: 0;
+      border-radius: 0;
+    }
+    
+    .product-left {
+      margin-bottom: $ml-spacing-lg;
+      
+      // Optimized image gallery for mobile
+      .product-image-main {
+        width: 100%;
+        height: auto;
+        max-height: 70vh;
+        object-fit: contain;
+      }
+    }
+    
+    .product-right {
+      padding: 0;
+      
+      // Mobile-optimized product title
+      .product-name h1 {
+        font-size: $ml-font-size-xl;
+        line-height: 1.2;
+        margin-bottom: $ml-spacing-base;
+      }
+      
+      // Mobile price display
+      .product-price {
+        .product-price-number {
+          font-size: $ml-font-size-xxl;
+          font-weight: $ml-font-weight-light;
+        }
+      }
+      
+      // Mobile button layout
+      .product-btns {
+        display: flex;
+        flex-direction: column;
+        gap: $ml-spacing-sm;
+        margin-top: $ml-spacing-lg;
+        
+        .secondary_btn,
+        .main_btn {
+          width: 100%;
+          height: 48px;
+          font-size: $ml-font-size-base;
+          font-weight: $ml-font-weight-medium;
+          border-radius: $ml-border-radius-base;
+          margin: 0;
+        }
+      }
+      
+      // Mobile quantity selector
+      .product-calculator {
+        width: 100%;
+        justify-content: center;
+        
+        .product-calculator-handle {
+          width: 44px;
+          height: 44px;
+        }
+        
+        .product-calculator-value {
+          width: 80px;
+          height: 44px;
+          font-size: $ml-font-size-base;
+          text-align: center;
+        }
+      }
+    }
+  }
+  
+  // Mobile Navigation Drawer
+  .mobile-nav {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 85vw;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--ml-white);
+    box-shadow: $ml-shadow-xl;
+    transition: left 0.3s ease;
+    z-index: 1001;
+    
+    &.active {
+      left: 0;
+    }
+    
+    .mobile-nav-header {
+      padding: $ml-spacing-lg;
+      border-bottom: 1px solid var(--ml-border-gray);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      
+      .close-btn {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        cursor: pointer;
+        
+        svg {
+          width: 20px;
+          height: 20px;
+          fill: var(--ml-dark-gray);
+        }
+      }
+    }
+    
+    .mobile-nav-menu {
+      padding: 0;
+      
+      .nav-item {
+        border-bottom: 1px solid var(--ml-light-gray);
+        
+        a {
+          display: block;
+          padding: $ml-spacing-lg;
+          color: var(--ml-dark-gray);
+          text-decoration: none;
+          font-size: $ml-font-size-base;
+          font-weight: $ml-font-weight-medium;
+          
+          &:hover, &:focus {
+            background: var(--ml-light-blue);
+            color: var(--ml-info-blue);
+          }
+        }
+      }
+    }
+  }
+  
+  // Mobile Overlay
+  .mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    
+    &.active {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+  
+  // Mobile Card Optimizations
+  .card {
+    margin: $ml-spacing-sm;
+    padding: $ml-spacing-base;
+    border-radius: $ml-border-radius-base;
+  }
+  
+  // Mobile Form Optimizations
+  .form-group {
+    margin-bottom: $ml-spacing-lg;
+    
+    label {
+      display: block;
+      margin-bottom: $ml-spacing-sm;
+      font-weight: $ml-font-weight-medium;
+      color: var(--ml-dark-gray);
+    }
+    
+    input, textarea, select {
+      width: 100%;
+      padding: $ml-spacing-base;
+      border: 2px solid var(--ml-border-gray);
+      border-radius: $ml-border-radius-base;
+      font-size: 16px; // Prevents zoom
+      
+      &:focus {
+        border-color: var(--ml-info-blue);
+        outline: none;
+      }
+    }
+  }
+  
+  // Mobile Utility Classes
+  .mobile-hidden {
+    display: none !important;
+  }
+  
+  .mobile-only {
+    display: block !important;
+  }
+  
+  .mobile-flex {
+    display: flex !important;
+  }
+  
+  .mobile-full-width {
+    width: 100% !important;
+  }
+  
+  // Mobile Spacing Adjustments
+  .container {
+    padding: 0 $ml-spacing-base;
+  }
+  
+  // Mobile Typography Scale
+  h1 { font-size: $ml-font-size-xxl; }
+  h2 { font-size: $ml-font-size-xl; }
+  h3 { font-size: $ml-font-size-lg; }
+  h4 { font-size: $ml-font-size-base; }
+  
+  // Mobile Safe Areas (for notched devices)
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  // Mobile Scroll Optimization
+  .scroll-container {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  // Mobile Image Optimization
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  // Mobile Table Responsiveness
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    
+    table {
+      min-width: 600px;
+    }
+  }
+}
+
+// Mobile Landscape Optimizations
+@media (max-width: $ml-mobile) and (orientation: landscape) {
+  .product_detail_default {
+    .product-warp {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: $ml-spacing-lg;
+      align-items: start;
+    }
+    
+    .product-left {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Small Mobile Devices (iPhone SE)
+@media (max-width: $mobile-small) {
+  .product_detail_default {
+    .product-right {
+      .product-name h1 {
+        font-size: $ml-font-size-lg;
+      }
+      
+      .product-price {
+        .product-price-number {
+          font-size: $ml-font-size-xl;
+        }
+      }
+    }
+  }
+  
+  .container {
+    padding: 0 $ml-spacing-sm;
+  }
+}
+
+// Tablet Optimizations
+@media (min-width: $tablet-small) and (max-width: $tablet-large) {
+  .product_detail_default {
+    .product-warp {
+      padding: $ml-spacing-xl;
+      max-width: 90%;
+    }
+    
+    .product-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: $ml-spacing-xxl;
+    }
+  }
+  
+  .header-search {
+    max-width: 500px;
+  }
+}
+
+// High DPI Display Optimizations
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  // Sharper borders for high DPI
+  .card,
+  .btn,
+  input,
+  textarea {
+    border-width: 0.5px;
+  }
+}
+
+// Dark Mode Support
+@media (prefers-color-scheme: dark) {
+  // Optional: Add dark mode variables if needed
+  // This can be implemented later if the client requires it
+}
+
+// Reduced Motion Support
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

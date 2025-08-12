@@ -1,0 +1,136 @@
+#oem_header {
+  color: var(--menu-color);
+  &.is_fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+  }
+  .nav_wrapper {
+    background-color: var(--nav-bg);
+    .content {
+      .mobile_menu_btn {
+        span {
+          cursor: pointer;
+          &.open {
+            .icon-open {
+              display: none;
+            }
+            .icon-close {
+              display: flex;
+            }
+          }
+          .icon-close {
+            display: none;
+          }
+        }
+        svg {
+          stroke: var(--menu-color);
+          &:hover {
+            transform: scale(1.07);
+          }
+        }
+      }
+
+      .nav-logo {
+        a {
+          font-family: var(--title_font_family);
+          font-style: var(--title_font_style);
+          letter-spacing: var(--title_letter_spacing);
+        }
+
+        .logo {
+          font-size: 1.875rem;
+          font-weight: bold;
+          color: var(--menu-color);
+
+          span {
+            display: none;
+            font-family: var(--title_font_family);
+            font-style: var(--title_font_style);
+            letter-spacing: var(--title_letter_spacing);
+            @media screen and (min-width: 768px) {
+              &.pc {
+                display: flex;
+                align-items: center;
+              }
+            }
+            @media screen and (max-width: 767px) {
+              &.yd {
+                display: flex;
+                align-items: center;
+              }
+            }
+          }
+        }
+      }
+      .action_icon {
+        svg {
+          stroke-width: 5px;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          &:hover {
+            transform: scale(1.07);
+          }
+        }
+        a {
+          color: var(--menu-color);
+        }
+        .cart_icon {
+          #cart_number {
+            min-width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background-color: var(--main_button_bg);
+            color: var(--main_button_color);
+            position: absolute;
+            font-size: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            top: -5px;
+            right: 0px;
+          }
+        }
+        .mobile_btn {
+          color: var(--menu-color);
+          svg {
+            path {
+              stroke: currentColor;
+              fill: currentColor;
+              transition: all 0.3s cubic-bezier(0.18, 0.77, 0.58, 1);
+            }
+          }
+
+          &.is-active {
+            svg {
+              path:first-child {
+                transform: rotate(45deg);
+                transform-origin: 20% 30%;
+              }
+
+              path:nth-child(2) {
+                opacity: 0;
+              }
+
+              path:nth-child(3) {
+                transform: rotate(-45deg);
+                transform-origin: 15% 66%;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+#top-bar {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  a {
+      color: var(--text-color);
+  }
+}
